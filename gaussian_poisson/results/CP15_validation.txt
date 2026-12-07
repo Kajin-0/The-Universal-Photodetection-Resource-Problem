@@ -1,0 +1,11 @@
+1000 explicit coherent-matrix risk identities and excess bounds: PASS
+Maximum absolute identity residual: 2.220446049250313e-15
+Maximum observed excess / Lipschitz bound: 0.3913317757233
+b=1, max grid risk=0.5757318473 at r=1.5748; analytic mesh envelope=0.5787945890; max mass residual=5.55e-16
+b=5, max grid risk=0.1686080208 at r=0.5676; analytic mesh envelope=0.1733272044; max mass residual=3.89e-15
+b=25, max grid risk=0.1079546206 at r=0.5104; analytic mesh envelope=0.1169130519; max mass residual=4.06e-14
+b=100, max grid risk=0.0960022913 at r=0.5024; analytic mesh envelope=0.1128820923; max mass residual=2.09e-13
+At a=1,T=2, Gaussian-only van Trees lower bound: 0.15462161453970907
+Exact strong-leakage floor: 0.09196986029286058
+Finite b=1000 analytical upper bound: 0.11696986029286058
+All checks passed; floating-point grid envelope is not interval-certified.

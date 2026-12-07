@@ -16,7 +16,7 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-We establish a two-way local asymptotic equivalence for finite-dimensional, twice continuously differentiable i.i.d. quantum state families at a known reference state of arbitrary rank. On compact local parameter sets at scale $N^{-1/2}$, the limiting experiment is a product of a regular Gaussian shift and a quantum Poisson experiment whose operator intensity is the quadratic coefficient of the singular component of the noncommutative Lebesgue decomposition. The central construction uses a collective rank measurement to extract rare quantum marks without measuring the regular support of uncontaminated blocks. A reverse channel reinserts marks at randomized sites. A spectral perturbation argument extends the Gaussian component to repeated positive reference eigenvalues without requiring gap-uniform local asymptotic normality. The result transfers bounded-loss decision problems and gives a three-point fidelity obstruction to ordinary linear Gaussian shift equivalence whenever the quadratic singular intensity is nonzero. For pure references we also characterize exact statistical conversion between these hybrid experiments, showing that coherent information may be converted into rare-event information but not recovered from it. A fixed-reference array extension also treats simultaneous tangential shifts of order $N^{-1/2}$ and one-sided rank emergence of order $N^{-1}$. Compact-local minimax squared-error risks transfer. Reference spectra varying with sample size and general growing-neighborhood risks are not covered.
+We establish a two-way local asymptotic equivalence for finite-dimensional, twice continuously differentiable i.i.d. quantum state families at a known reference state of arbitrary rank. On compact local parameter sets at scale $N^{-1/2}$, the limiting experiment is a product of a regular Gaussian shift and a quantum Poisson experiment whose operator intensity is the quadratic coefficient of the singular component of the noncommutative Lebesgue decomposition. The central construction uses a collective rank measurement to extract rare quantum marks without measuring the regular support of uncontaminated blocks. A reverse channel reinserts marks at randomized sites. A spectral perturbation argument extends the Gaussian component to repeated positive reference eigenvalues without requiring gap-uniform local asymptotic normality. The result transfers bounded-loss decision problems and gives a three-point fidelity obstruction to ordinary linear Gaussian shift equivalence whenever the quadratic singular intensity is nonzero. For pure references we also characterize exact statistical conversion between these hybrid experiments, showing that coherent information may be converted into rare-event information but not recovered from it. A fixed-reference array extension also treats simultaneous tangential shifts of order $N^{-1/2}$ and one-sided rank emergence of order $N^{-1}$. Compact-local minimax squared-error risks transfer. For scalar pure-reference hybrids we derive an exact strong-leakage minimax error floor, a finite-intensity bound and a strict-improvement criterion: increasing rare-event information improves signed estimation only until the residual coherent sign uncertainty sets the limit. Reference spectra varying with sample size and general growing-neighborhood risks are not covered.
 \end{abstract}
 
 \section{Introduction: two ways to depart from a quantum state}
@@ -35,7 +35,7 @@ Strong quantum local asymptotic normality (LAN) relates local i.i.d.\ state expe
 
 The noncommutative Lebesgue decomposition of Fujiwara and Yamagata \cite{fujiwara} already identifies the singular component and its role in contiguity for weak quantum LAN. Quantum Poisson information and its intensity-operator representation were developed by Tsang \cite{tsang}. Our question is whether the singular component can be retained alongside the regular Gaussian experiment in a \emph{two-way}, parameter-independent operational approximation. A convex decomposition by itself does not answer this question: its latent labels are not accessible measurements, and measuring the reference support on every copy can destroy coherent information.
 
-We prove the equivalence by first separating the rank change from a regular fixed-rank experiment. The rank measurement is established Schur--Weyl machinery \cite{keyl,odonnell}; the construction below uses it to extract quantum marks and preserve the local regular experiment. We then invoke published fixed-rank LAN for distinct positive eigenvalues, with a separate two-limit argument for degeneracies. Neither the Lebesgue decomposition nor the Gaussian or Poisson factors individually are claimed as new.
+We prove the equivalence by first separating the rank change from a regular fixed-rank experiment. The rank measurement is established Schur--Weyl machinery \cite{keyl,odonnell}; the construction below uses it to extract quantum marks and preserve the local regular experiment. We then invoke published fixed-rank LAN for distinct positive eigenvalues, with a separate two-limit argument for degeneracies. Neither the Lebesgue decomposition nor the Gaussian or Poisson factors individually are claimed as new. Beyond equivalence, we characterize exact arbitrary-channel conversion for pure-reference hybrids and derive a sharp minimax obstruction: arbitrarily precise rare-event magnitude information cannot substitute for coherent sign information.
 
 \section{Main theorem}
 Let $\mathcal H=\mathbb C^n$ and let $\rho(x)$ be a $C^2$ density-matrix family on an open neighborhood of $0$ in $\mathbb R^d$. Put $\rho_0=\rho(0)$, $P=\operatorname{supp}\rho_0$, $Q=I-P$, $r=\operatorname{rank}\rho_0$, and $A=\rho_0|_{P\mathcal H}$. Fix an eigenbasis with $p_1\geq\cdots\geq p_r>0$ and $p_j=0$ for $j>r$. Write
@@ -371,13 +371,117 @@ For example at $t=1$ and fixed total strength $a+b=1$, pure coherence has sign s
 
 \paragraph{Metric information is not complete.} In two real parameters, $z(u)=u_1+iu_2$ and $z'(u)=u_1-iu_2$ with $E=E'=0$ have identical pairwise fidelities. Yet a complex-linear $L$ with $L(1)=1$ and $L(i)=-i$ cannot exist. The conversion theorem rules out even zero one-way deficiency on a neighborhood of zero. This is a simple illustration of phase-sensitive information invisible to pairwise fidelity, not a new claim about the impossibility of conjugation.
 
+\section{Minimax estimation: the irreducible cost of sign uncertainty}
+The radial fidelity at a two-sided boundary satisfies
+\[
+ -8\log f_\infty(0,u)=J(D(u))+4\lambda(u).
+\]
+The extra curvature term is related to the established discontinuity of the SLD Fisher information and its distinction from the Bures metric \cite{safranek,seveso}. Those works identify the vanishing-eigenvalue curvature contribution and the failure of regular Cram\'er--Rao reasoning. We do not claim those facts as new. The hybrid description instead permits exact operational conclusions about the information represented by that curvature.
+
+Consider the scalar experiment of Section 9, with $a,b\ge0$, $T>0$, coherent state $|\sqrt a\,u\rangle$ and independent count $K\sim\operatorname{Pois}(bu^2)$, $|u|\le T$. Write $R^*(a,b;T)$ for the infimum, over all measurements and estimators, of the maximum mean-square error for estimating $u$. Estimates may be clipped to $[-T,T]$. Set
+\[
+ M_a(T)=\max_{0\le r\le T}r^2e^{-4ar^2}.
+\]
+
+\begin{theorem}[Scalar minimax law]\label{thm:minimax}
+For $a,b\ge0$, $M_a(T)\le R^*(a,b;T)\le R^*(a,0;T)$. For $b>0$,
+\begin{equation}\label{eq:minimaxupper}
+ R^*(a,b;T)\le M_a(T)+\frac{(1+2T\sqrt a)^2}{b}.
+\end{equation}
+Consequently $\lim_{b\to\infty}R^*(a,b;T)=M_a(T)$. For $a>0$, this floor is
+\[
+ M_a(T)=\begin{cases}
+ T^2e^{-4aT^2},&2T\sqrt a\le1,\\
+ (4ae)^{-1},&2T\sqrt a\ge1.
+ \end{cases}
+\]
+For $a=0$, $R^*(0,b;T)=T^2$ for every $b$. For $a>0$ and $0\le b_1<b_2<\infty$, the risk strictly decreases from $b_1$ to $b_2$ whenever $R^*(a,b_1;T)>M_a(T)$; once the floor is reached, it remains constant. In particular, both sectors strictly improve on either sector alone for any $b>0$ if
+\begin{equation}\label{eq:largeT}
+ T>\frac{\pi}{2\sqrt{a(e-1)}}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+For any POVM with outcomes in $[-T,T]$, its first moment $X$ is self-adjoint with $\norm{X}_{\rm op}\le T$, and its second moment is at least $X^2$ by the operator Schwarz inequality. Spectral measurement of $X$ therefore never increases squared-error risk. Count blocks can be measured first without loss; we may optimize over count-dependent observables.
+
+For a known magnitude $r$, let $P_\pm=|\pm\sqrt a r\rangle\langle\pm\sqrt a r|$, $\sigma_r=(P_++P_-)/2$, $B_r=r(P_+-P_-)/2$. The equally weighted pair $\{r,-r\}$ has identical count laws. Its optimal coherent estimator is
+\[
+ X_r=r(P_+-P_-),\qquad \{\sigma_r,X_r\}=2B_r,
+\]
+where $\{A,B\}=AB+BA$. Indeed, expanding the average squared loss gives $r^2+\tr\sigma_r X^2-2\tr B_r X$. Subtracting the risk of $X_r$ yields exactly $\tr\sigma_r(X-X_r)^2$. Since $\tr\sigma_r X_r^2=r^2(1-e^{-4ar^2})$, the minimum is $r^2e^{-4ar^2}$. The observable is odd under oscillator parity, so its two risks are equal. Maximizing the pairwise lower bound over $r$ gives $M_a(T)$, regardless of the count intensity or of measurement jointness.
+
+To attain the floor asymptotically, read $K$ and set $s=\min(T,\sqrt{K/b})$, then measure $X_s$. For $r>0$,
+\[
+ \mathbb E_r(s-r)^2\le\mathbb E_r(\sqrt{K/b}-r)^2
+ \le\frac{\mathbb E_r(K/b-r^2)^2}{r^2}=\frac1b.
+\]
+At $r=0$, $s=0$ with certainty. For projections onto coherent states of amplitudes $\sqrt a s,\sqrt a r$,
+\[
+ \norm{P_{\sqrt a s}-P_{\sqrt a r}}_{\rm op}
+ =\sqrt{1-e^{-a(s-r)^2}}\le\sqrt a|s-r|.
+\]
+Thus $\norm{X_s-X_r}_{\rm op}\le(1+2T\sqrt a)|s-r|$. Parity of every $X_s$ and the exact risk-difference identity give \eqref{eq:minimaxupper}. The bound with $b=0$ follows by ignoring counts; thinning gives monotonicity in $b$. When $a=0$ the lower bound is $T^2$, attained by the zero estimator.
+
+For strictness we use the compact quantum minimax theorem \cite{tanaka}: the minimax risk equals the largest Bayes risk over priors on $[-T,T]$, and both a minimax strategy and a least favorable prior exist. The hypotheses are compact action and parameter spaces, continuous loss, and trace-norm continuous states, all satisfied here. Reflection of a prior and its strategy preserves Bayes risk by parity, and Bayes risk is concave in the prior. Thus a symmetric least favorable prior can be chosen.
+
+We first show that, for $a>0$, every symmetric prior whose magnitude distribution $\mu$ has more than one support point gains strictly in Bayes risk when an independent count of positive intensity strength is added. The count at strength $b_2$ is equivalent to two counts of strengths $b_1$ and $b_2-b_1$, by parameter-independent binomial splitting and summing. If Bayes risks were equal, a Bayes observable $Y$ for the zero-count branch of the first experiment would also be optimal conditional on every value $k$ of the added count having positive probability. This follows because all branchwise improvements are nonnegative and their sum would be zero. The zero-count branch has positive likelihood at every magnitude, and hence the same support as $\mu$. Optimality for each joint branch gives the trace-class moment identity
+\[
+ \int_0^T e^{-b_2 r^2}r^{2k}
+    \bigl(\{\sigma_r,Y\}-2B_r\bigr)\,d\mu(r)=0,\qquad k\ge0.
+\]
+The anticommutator condition follows from minimizing the quadratic Bayes risk over bounded observables: clipping cannot worsen it, so every constrained minimizer is also an unconstrained bounded minimizer and variations in any bounded self-adjoint direction are permitted. Zero-probability branches have identically zero integrals. Taking matrix elements and using density of polynomials in $r^2$ among continuous functions on $[0,T]$ shows that the bracket vanishes on the entire support of $\mu$, by continuity.
+
+For $r>0$, the even and odd normalized coherent superpositions $e_r,o_r$ span the pair, with both eigenvalues of $\sigma_r$ positive. The anticommutator forces $Ye_r=x_r o_r$, $Yo_r=x_r e_r$, with $x_r=r\sqrt{1-e^{-4ar^2}}$; there is no component outside this span. For two distinct positive support points $r,s$, self-adjointness gives both
+\[
+ x_s\langle e_r,e_s\rangle=x_r\langle o_r,o_s\rangle,
+ \qquad
+ x_r\langle e_r,e_s\rangle=x_s\langle o_r,o_s\rangle.
+\]
+Both overlaps are strictly positive, by the even and odd coherent power series at positive real amplitudes. Hence $x_r=x_s$, impossible because $x_r$ strictly increases. If one support point is zero, then $Y|0\rangle=0$ while $\langle0|Yo_s\rangle=x_s\langle0|e_s\rangle>0$, also impossible. This proves the strict Bayes gain for every symmetric prior of nonsingleton magnitude support.
+
+Take a symmetric least favorable prior for $b_2$. If it has just one magnitude in its support, its Bayes risk is at most $M_a(T)$. Otherwise its Bayes risk is strictly less than its Bayes risk at $b_1$, which in turn is at most $R^*(a,b_1;T)$. This proves the strictness statement; monotonicity and the lower bound imply persistence of any plateau.
+
+Finally the coherent-only risk obeys
+\begin{equation}\label{eq:vt}
+ R^*(a,0;T)\ge\frac1{4a+\pi^2/T^2}.
+\end{equation}
+For completeness use the prior $q(u)=T^{-1}\cos^2(\pi u/(2T))$ and coherent vector $v_u=|\sqrt a u\rangle$. For any bounded estimator observable $X$, integrate the derivative of $q(u)\langle v_u,(X-u)v_u\rangle$; its boundary terms vanish. With $w_u=\sqrt{q(u)}v_u$, the result is $1=2\operatorname{Re}\int\langle w'_u,(X-u)w_u\rangle du$. The coherent power series gives $\langle v_u,v'_u\rangle=0$, $\norm{v'_u}^2=a$, so $\int\norm{w'_u}^2du=a+\pi^2/(4T^2)$. Cauchy--Schwarz gives \eqref{eq:vt}. Under \eqref{eq:largeT} this bound strictly exceeds $M_a(T)=1/(4ae)$; the strictness statement applies. Also homodyne detection and clipping give $R^*(a,b;T)\le R^*(a,0;T)\le1/(4a)<T^2$ in that regime, below the count-only risk. This completes the proof.
+\end{proof}
+
+\subsection{Exact variational risk at finite strengths}
+A closed elementary expression at every finite $a,b,T$ is not needed to determine the minimax value to prescribed accuracy. For a prior $\pi$ on $[-T,T]$ let $p_k(u)=e^{-bu^2}(bu^2)^k/k!$, and form the trace-class moments
+\[
+ A_k=\int p_k(u)P_u\,d\pi(u),\qquad
+ C_k=\int u p_k(u)P_u\,d\pi(u),\quad
+ P_u=|\sqrt a u\rangle\langle\sqrt a u|.
+\]
+The quadratic Bayes estimator (the standard Personick construction \cite{personick}) solves $A_kY_k+Y_kA_k=2C_k$ on the support of $A_k$. Since $-TA_k\le C_k\le TA_k$, the strong limit of $2\int_0^L e^{-tA_k}C_ke^{-tA_k}dt$ exists and has norm at most $T$: add $TA_k$ to make the integrand positive and use $2\int_0^L e^{-tA_k}A_ke^{-tA_k}dt=I-e^{-2LA_k}$. On the kernel set the estimator to zero. In an eigenbasis of $A_k$, with eigenvalues $\lambda_{ki}$, the exact minimax characterization is
+\begin{equation}\label{eq:finite-risk}
+ R^*(a,b;T)=\max_{\pi}\left[\int u^2d\pi(u)-
+ \sum_{k\ge0}\sum_{i,j:\lambda_{ki}+\lambda_{kj}>0}
+ \frac{2|(C_k)_{ij}|^2}{\lambda_{ki}+\lambda_{kj}}\right].
+\end{equation}
+Indeed the Bayes risk is minimized by spectral measurement of each $Y_k$, by the same square-completion argument as above. The nonnegative subtracted series equals $\sum_k\tr A_kY_k^2\le\int u^2d\pi(u)$ by Bayes optimality. The compact quantum minimax theorem gives the maximum and attainment of minimax risk; a Bayes observable for a maximizing prior is minimax if its maximum risk equals this value (arbitrary extensions outside prior support need not be minimax).
+
+This formula has a convergent finite-matrix implementation. On a parameter grid with covering radius $h$, coherent vectors span a finite space specified by the exact Gram matrix $\exp[-a(u_i-u_j)^2/2]$. Restrict the decision to estimate zero at $k>J$ and maximize the truncated version of \eqref{eq:finite-risk} over grid weights, obtaining value $V_{h,J}$. The finite grid minimax measurement exists by compactness and can be extended by estimate zero on the orthogonal complement. For all estimators with estimates in $[-T,T]$, risks have Lipschitz constant at most $L_T=4T+4T^2\sqrt{a+b}$, using the loss difference and $d_1(\omega_u,\omega_v)\le\sqrt{a+b}|u-v|$ from root fidelity. Hence
+\[
+ V_{h,J}-T^2\Pr\{\operatorname{Pois}(bT^2)>J\}
+ \le R^*(a,b;T)\le V_{h,J}+L_T h.
+\]
+The lower bound follows by resetting the count tail of any minimax estimator to zero (increasing risk by at most $T^2$ times the tail). Thus these are analytic truncation and mesh error guarantees, not a claim of machine-certified optimization of the finite matrices.
+
+\subsection{A metric-matched experimental contrast}
+The realizability construction gives a qubit model with these exact local strengths: $\rho_{a,b}(x)=(1-bx^2)|v_{\sqrt a x}\rangle\langle v_{\sqrt a x}|+bx^2|1\rangle\langle1|$ near zero. The main theorem and compact-local risk transfer imply that the optimal worst-case risk for estimating $u=\sqrt N x$ converges to $R^*(a,b;T)$ at each fixed $a,b,T$. In the limit experiment, ordinary scalar SLD information is $4(a+b)$ for $u\ne0$ and $4a$ at zero; the Poisson contribution is zero at zero and $4b$ elsewhere. The radial fidelity coefficient is $4(a+b)$ even at zero. These identities concern the limiting model; no convergence of derivatives of finite-sample information is asserted.
+
+For example, at $a=1,T=2,b=1000$, the rigorous bounds are $0.0919698\ldots\le R^*\le0.1169699\ldots$, whereas coherent-only risk at $a=1$ is at least $0.1546216\ldots$ by \eqref{eq:vt}, and count-only risk is $4$. The two sectors together are strictly useful at these strengths. In contrast, a purely coherent experiment of strength $1001$ has the same radial fidelity coefficient $4004$ and minimax risk at most $1/4004$, more than a factor $368$ below the hybrid lower bound. This comparison does not claim a hybrid advantage at fixed total strength: the exact conversion criterion already implies the opposite. Increasing $b$ without increasing $a$ cannot remove the sign floor. For each fixed compact interval the limit $N\to\infty$ is taken first; the strong-leakage limit in the theorem is a subsequent limit. No uniform assertion for growing $b$ with $N$ is made.
+
 \section{Scope}
 A rotating pure family may have quadratic reference-kernel population while $E=0$; the raw kernel population is not the singular intensity. Conversely, the one-sided diagonal family with entries $1-x,x$ ($x\ge0$) has a diverging expected rare count at $x=u/\sqrt N$ for $u>0$ and requires a different scale ($x=u/N$ for a finite Poisson count). Section 7 treats this latter scale and mixed local scales at the same fixed reference. The argument does not cover general moving reference spectra, infinite-dimensional reference states, correlated copies, arbitrary quantum channel experiments, unknown-reference localization, Fisher derivative convergence, or arbitrary unbounded-loss transfer. Compact-local squared-error minimax transfer does not justify interchanging the limits in sample size and neighborhood radius. The channel construction is an existence and statistical-equivalence result, not a circuit complexity result. The degenerate-spectrum step does not supply a global polynomial rate.
 
 \section*{Research and reproducibility statement}
-All claims in this article are analytical; the proofs are contained here apart from explicitly cited established results, in particular fixed-rank strong LAN. Component-level floating-point checks covered Schur branching ratios, rare-mark preservation, singular decomposition, the spectral bridge, and coherent/mark conversion identities. They are not interval-certified and do not establish the asymptotic theorems. No experimental data are asserted. AI assistance (OpenAI ChatGPT) was used for derivation, adversarial inspection, numerical verification and drafting. No independent formal proof certificate or historical priority certification is claimed.
+All claims in this article are analytical; the proofs are contained here apart from explicitly cited established results, in particular fixed-rank strong LAN. Component-level floating-point checks covered Schur branching ratios, rare-mark preservation, singular decomposition, the spectral bridge, coherent/mark conversion identities, and the scalar minimax risk-difference identity and bound. They are not interval-certified and do not establish the asymptotic theorems. No experimental data are asserted. AI assistance (OpenAI ChatGPT) was used for derivation, adversarial inspection, numerical verification and drafting. No independent formal proof certificate or historical priority certification is claimed.
 
-\begin{thebibliography}{11}
+\begin{thebibliography}{15}
 \bibitem{guta} M. Gu\c{t}\u{a} and A. Jen\v{c}ov\'a, Local asymptotic normality in quantum statistics, Commun. Math. Phys. \textbf{276}, 341--379 (2007).
 \bibitem{kahn} J. Kahn and M. Gu\c{t}\u{a}, Local asymptotic normality for finite dimensional quantum systems, Commun. Math. Phys. \textbf{289}, 597--652 (2009), arXiv:0804.3876.
 \bibitem{lahiry} S. Lahiry and M. Nussbaum, Minimax estimation of low-rank quantum states and their linear functionals, Bernoulli \textbf{30}, 610--635 (2024), \href{https://doi.org/10.3150/23-BEJ1610}{doi:10.3150/23-BEJ1610}.
@@ -389,5 +493,9 @@ All claims in this article are analytical; the proofs are contained here apart f
 \bibitem{review} A. Fujiwara, Foundations of quantum local asymptotic normality via information geometry (2026), \href{https://doi.org/10.1007/s41884-026-00207-5}{doi:10.1007/s41884-026-00207-5}.
 \bibitem{chefles} A. Chefles, R. Jozsa and A. Winter, On the existence of physical transformations between sets of quantum states, Int. J. Quantum Inf. \textbf{2}, 11--21 (2004), arXiv:quant-ph/0307227.
 \bibitem{banchi} L. Banchi, S. L. Braunstein and S. Pirandola, Quantum fidelity for arbitrary Gaussian states, Phys. Rev. Lett. \textbf{115}, 260501 (2015), \href{https://doi.org/10.1103/PhysRevLett.115.260501}{doi:10.1103/PhysRevLett.115.260501}.
+\bibitem{safranek} D. \v{S}afr\'anek, Discontinuities of the quantum Fisher information and the Bures metric, Phys. Rev. A \textbf{95}, 052320 (2017), \href{https://doi.org/10.1103/PhysRevA.95.052320}{doi:10.1103/PhysRevA.95.052320}.
+\bibitem{seveso} L. Seveso, F. Albarelli, M. G. Genoni and M. G. A. Paris, On the discontinuity of the quantum Fisher information for quantum statistical models with parameter dependent rank, J. Phys. A: Math. Theor. \textbf{53}, 02LT01 (2020), arXiv:1906.06185.
+\bibitem{personick} S. D. Personick, Application of quantum estimation theory to analog communication over quantum channels, IEEE Trans. Inf. Theory \textbf{17}, 240--246 (1971), \href{https://doi.org/10.1109/TIT.1971.1054643}{doi:10.1109/TIT.1971.1054643}.
+\bibitem{tanaka} F. Tanaka, Quantum minimax theorem, arXiv:1410.3639 (2014).
 \end{thebibliography}
 \end{document}
