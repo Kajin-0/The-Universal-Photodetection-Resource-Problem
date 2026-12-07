@@ -44,3 +44,7 @@ Future entries must record precise claims, proof status, source links, actual te
 
 ## 2026-12-07 — CP12 hostile-review closure and operational comparison
 - Common purification gauge, domain definitions, close prior-art positioning, converse realizability and phase-conjugation illustration integrated. New scalar two-test operational completeness and quantitative simulation-error floor, with 3,000 component checks passed. Initial floating-point saturation fixed in validator. See CP12.md; one anonymous manuscript, 13-page clean build, no submission or independent assessment claimed. Source and historical records preserved.
+
+## 2026-12-07 — Public-manuscript isolation policy
+- Explicit owner correction: no internal identifiers, usernames, repository references or development history in public-facing manuscript, filename, metadata or delivery message. Internal documentation retains all research provenance.
+- Inspected canonical CP12 source, extracted text from all 13 PDF pages, title/author metadata and external URI annotations: no targeted internal references found. Author Anonymous; five external DOI links, no GitHub links. Standard Content Credentials attachment retained. Renamed the delivered PDF to Gaussian_Poisson_Local_Asymptotic_Equivalence.pdf by byte-identical copy; SHA-256 of local delivery bytes 12b26d015dda59f3f8d968e82b921d10069b38605a9973ebb01ec6fff7c6cf3d. No scientific/source changes, rebuild, or submission. Policy recorded in AGENTS.md and CURRENT_STATE.md. Old downloads superseded.
