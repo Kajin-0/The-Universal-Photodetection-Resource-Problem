@@ -1,0 +1,12 @@
+# Gaussian–Poisson local asymptotic equivalence
+
+Research started 2026-12-07. Current canonical checkpoint: CP06. Next: CP07 flagship manuscript and proof closure.
+
+- [AGENTS.md](AGENTS.md): mandatory recovery and preservation rules.
+- [CURRENT_STATE.md](CURRENT_STATE.md): canonical theorem, scope, proof dependencies and work order.
+- [RESEARCH_LOG.md](RESEARCH_LOG.md): dated checkpoint ledger.
+- [checkpoints/](checkpoints/): CP01–06, preserved historical derivations.
+- [verification/](verification/): six recovered component-level validators.
+- [results/](results/): retained validation evidence and fresh run summary.
+
+Run from this directory: `bash verification/run_all.sh`. Requires Python 3, NumPy and SciPy. Internal AI-assisted analytical research; priority not established. Do not equate numerical verification with proof of asymptotic channels.

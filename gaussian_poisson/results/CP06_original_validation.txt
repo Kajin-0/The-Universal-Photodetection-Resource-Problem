@@ -1,0 +1,8 @@
+100 random analytic models, ranks 1 through n-1; 200 exact tensor-split comparisons (N=2,3)
+max tensor AC Frobenius residual: 6.357197622840937e-19
+max singular mass residual: 8.040443311152501e-16
+minimum singular eigenvalue (roundoff): -5.1192906985426363e-20
+max likelihood-ratio reconstruction residual: 1.711232201693595e-15
+min reduction in curvature residual on halving t: 3.997917048254671
+max scaled curvature residual at tested t: 7.3823230826814136e-06
+PASS (floating-point); not interval certified
