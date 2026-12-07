@@ -37,3 +37,7 @@ Future entries must record precise claims, proof status, source links, actual te
 
 ## 2026-12-07 — CP11 extreme adversarial assessment
 - Exact anonymous CP10 manuscript/source inspected, published fixed-rank LAN dependency rechecked, targeted prior-art recheck. No fatal mathematical defect found; explicit shared amplitude gauge, prior-art comparisons, and definition precision recommended. Suggested compact realizability and phase-sensitive comparison consequences. Technical score 8.3/10; provisional AIRR-scale importance 6.0/10, not official. See checkpoints/CP11.md. Manuscript unchanged, no submission or independent assessment claimed.
+
+## 2026-12-07 — Research ambition directive
+- Owner requires highly significant and ideally highly falsifiable research across programs; routine contributions are not sufficient objectives in the AI era.
+- AGENTS.md now records a prospective significance, originality, falsification, proof and stop/pivot gate; CURRENT_STATE.md records its applicability. This policy change does not alter the canonical CP10 manuscript or the CP11 assessment, and does not certify novelty or significance. Other branches remain unchanged.

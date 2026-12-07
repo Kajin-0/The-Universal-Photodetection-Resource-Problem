@@ -17,5 +17,8 @@ The user explicitly rejected multiple manuscript deliverables. R2 integrates CP0
 ## Scope / risks
 Known fixed reference, finite dimension, iid copies, compact local set, two-sided C², N^-1/2 scaling. No generic one-sided rank-change result, triangular-array vanishing reference spectrum, infinite-dimensional extension, arbitrary correlated probes, derivative convergence of Fisher information or unbounded-loss transfer. No experimental validation, optimal circuit or overall degenerate-spectrum rate. Preserve all older manuscripts.
 
+## Research ambition and falsifiability
+Owner directive: all research must aim at highly significant, original and strongly falsifiable results, not routine incremental work. Follow the explicit selection, hostile-test and stop/pivot protocol in AGENTS.md. Assess significance independently of correctness and publication readiness; preserve negative results and do not inflate claims. For this manuscript, CP11's revisions remain the immediate work order; new work must have a substantive scientific rationale, not a desire to raise a score.
+
 ## Next work order
 Read CP11 hostile review. Canonical manuscript remains Anonymous CP10 at blob 3e8cf2dd5e1d3dfc25c06bf9daafcbfe63a2c30e. Address the explicit common-purification-gauge proof justification, focused prior-art comparisons, and minor domain/definition clarifications. Consider the small realizability converse and phase-sensitive example to strengthen significance; do not expand scope or make another paper. After targeted edits, rebuild one canonical PDF and verify. No human referee gate; no independent assessment, AIRR score or historical priority certification claimed. No submission yet. Preserve older checkpoints and main.

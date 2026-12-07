@@ -9,3 +9,19 @@
 7. Distinguish actual executed checks from claims, and mathematical proof from floating-point validation. Record uncertainty and scope restrictions. Never claim priority from a targeted search alone.
 
 End every material work session with a verified commit or an explicit blocker and recoverable artifact.
+
+## Research ambition and falsifiability standard (owner directive, 2026-12-07)
+
+Apply this principle to all research selection and execution: target highly significant, genuinely original, highly falsifiable results; routine extensions, publication volume, cosmetic novelty, and incremental churn are not sufficient objectives. AI accelerates exploration, not evidence of importance. Significance is an ambition, never an entitlement or a reason to inflate claims.
+
+Before opening or extending a research direction, identify:
+- The consequential unresolved question, strongest existing result, and precise barrier to progress.
+- The prospective qualitative change in understanding or capability (e.g., structural theorem, impossibility, sharp resource bound, new explanatory mechanism, or experimentally distinguishable prediction).
+- The strongest competing explanation, direct prior-art collision risk, explicit counterexample or failure conditions, and a decisive test capable of overturning the claim.
+- A tractable no-new-spending route to proof or disproof, and a stop/pivot criterion if the direction reduces to known facts, trivial specialization, weak novelty, or unresolvable assumptions.
+
+For theoretical mathematics, falsifiability means explicit quantifiers and domains, proof obligations, counterexample targets, boundary/special-case reductions, and independently reproducible finite witnesses where appropriate. For physical claims, distinguish mathematically exact model consequences from empirically falsifiable predictions; specify observable, experimental conditions, competing prediction, predicted effect and uncertainty when justified. Never require new laboratory work for a purely theoretical result, or invent measured data. Seek robust, discriminating predictions rather than post hoc fitting.
+
+At each scientific checkpoint, record the actual advance over the closest prior art, significance conditional on correctness and priority, strongest hostile attack, actual verification, limitations, and whether to advance, repair, park, or terminate. A failed conjecture is useful evidence; preserve it and do not force a breakthrough narrative. Distinguish subjective assessment from official AIRR scores. Do not add material to a submission just to increase length or apparent significance. Keep one canonical anonymous manuscript, preserve historical artifacts, and freeze the paper unless a substantive improvement or defect justifies revision.
+
+For the present program, address CP11's concrete proof and attribution repairs. Prioritize the operational consequences of the reversible Gaussian–Poisson decomposition and arbitrary-channel hybrid conversion. Realizability and phase-sensitive witnesses are valuable if integrated succinctly, but are not by themselves evidence of transformative importance. Consider a new research direction only after identifying a genuine scientific gap and decisive falsification criterion; no indefinite manuscript polishing.
