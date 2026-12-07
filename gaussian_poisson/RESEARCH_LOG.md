@@ -11,3 +11,8 @@
 - Decision: continue with CP07 flagship manuscript; park CP03/04 companions, preserve existing branches and main.
 
 Future entries must record precise claims, proof status, source links, actual tests, failures, next objective and checkpoint paths.
+
+## 2026-12-07 — CP07 manuscript R0
+- Integrated flagship proof with explicit forward/reverse channels, degeneracy bridge, published LAN coordinate check, Gaussian adequacy obstruction and illustrative nuisance example.
+- Fresh local six-validator run: 6/6 exit 0. Results in results/CP07_validation.md.
+- Manuscript source in manuscript/main.tex; reproducibility notes in manuscript/REPRODUCIBILITY.md. Build/render and fresh independent assessment pending. No submission; CP03/04 parked.

@@ -1,0 +1,261 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\CN}{\mathcal{CN}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\title{Gaussian--Poisson Local Asymptotic Equivalence at Quantum Rank-Changing Boundaries}
+\author{Kajin\\Independent research}
+\date{December 7, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We establish a two-way local asymptotic equivalence for finite-dimensional, twice continuously differentiable i.i.d. quantum state families at a known reference state of arbitrary rank. On compact local parameter sets at scale $N^{-1/2}$, the limiting experiment is a product of a regular Gaussian shift and a quantum Poisson experiment whose operator intensity is the quadratic coefficient of the singular component of the noncommutative Lebesgue decomposition. The central construction uses a collective rank measurement to extract rare quantum marks without measuring the regular support of uncontaminated blocks. A reverse channel reinserts marks at randomized sites. A spectral perturbation argument extends the Gaussian component to repeated positive reference eigenvalues without requiring gap-uniform local asymptotic normality. The result transfers bounded-loss decision problems and gives a three-point fidelity obstruction to ordinary linear Gaussian shift equivalence whenever the quadratic singular intensity is nonzero. The assumptions exclude generic one-sided linear rank changes and reference spectra depending on sample size.
+\end{abstract}
+
+\section{Introduction}
+Strong quantum local asymptotic normality (LAN) relates local i.i.d.\ state experiments to classical and quantum Gaussian shifts \cite{guta,kahn,lahiry}. The fixed-rank setting admits both thermal and coherent modes. At a rank-changing boundary, a distinct mechanism is possible: a probability of order $N^{-1}$ per copy can produce a finite number of rare outcomes in $N$ copies. Such outcomes can carry internal, noncommuting quantum information.
+
+The noncommutative Lebesgue decomposition of Fujiwara and Yamagata \cite{fujiwara} already identifies the singular component and its role in contiguity for weak quantum LAN. Quantum Poisson information and its intensity-operator representation were developed by Tsang \cite{tsang}. Our question is whether the singular component can be retained alongside the regular Gaussian experiment in a \emph{two-way}, parameter-independent operational approximation. A convex decomposition by itself does not answer this question: its latent labels are not accessible measurements, and measuring the reference support on every copy can destroy coherent information.
+
+We prove the equivalence by first separating the rank change from a regular fixed-rank experiment. The rank measurement is established Schur--Weyl machinery \cite{keyl,odonnell}; the construction below uses it to extract quantum marks and preserve the local regular experiment. We then invoke published fixed-rank LAN for distinct positive eigenvalues, with a separate two-limit argument for degeneracies. Neither the Lebesgue decomposition nor the Gaussian or Poisson factors individually are claimed as new.
+
+\section{Main theorem}
+Let $\mathcal H=\mathbb C^n$ and let $\rho(x)$ be a $C^2$ density-matrix family on an open neighborhood of $0$ in $\mathbb R^d$. Put $\rho_0=\rho(0)$, $P=\operatorname{supp}\rho_0$, $Q=I-P$, $r=\operatorname{rank}\rho_0$, and $A=\rho_0|_{P\mathcal H}$. Fix an eigenbasis with $p_1\geq\cdots\geq p_r>0$ and $p_j=0$ for $j>r$. Write
+\[
+D(u)=D\rho(0)[u],\quad H(u)=PD(u)P,\quad B(u)=QD(u)P,
+\qquad
+E(u)=\tfrac12 QD^2\rho(0)[u,u]Q-B(u)A^{-1}B(u)^*.
+\]
+Two-sided positivity implies $QD(u)Q=0$ and $E(u)\geq0$, as proved below. Set $\lambda(u)=\tr E(u)$. For any positive $F$ on $Q\mathcal H$, define the state
+\[
+\Pi_F=e^{-\tr F}\bigoplus_{k=0}^{\infty}\frac{F^{\otimes k}}{k!},
+\qquad
+\mathcal M=\bigoplus_{k=0}^{\infty}(Q\mathcal H)^{\otimes k}.
+\]
+The zero-particle space is $\mathbb C$. The register uses ordered tensor powers, not symmetric powers; its classical count is Poisson and conditional marks are independent states $F/\tr F$.
+
+For states set $d_1(\rho,\sigma)=\norm{\rho-\sigma}_1/2$. For experiments with common parameter set $U$, let $\delta(\mathcal E,\mathcal F)$ be the infimum over channels $T$ of $\sup_{u\in U}d_1(T(\rho_u),\sigma_u)$ and $\Delta=\max(\delta(\mathcal E,\mathcal F),\delta(\mathcal F,\mathcal E))$. Classical registers use the corresponding commutative algebra, with total variation as $d_1$.
+
+\begin{theorem}\label{thm:main}
+For every compact $U\subset\mathbb R^d$, the experiments
+\[
+\mathcal E_N=\{\rho(u/\sqrt N)^{\otimes N}:u\in U\},\qquad
+\mathcal L=\{G_u\otimes\Pi_{E(u)}:u\in U\}
+\]
+satisfy $\Delta(\mathcal E_N,\mathcal L)\to0$. In a fixed eigenbasis of $\rho_0$, $G_u$ has independent factors:
+\begin{enumerate}
+\item a real Gaussian on the trace-zero hyperplane, mean $(D_{ii}(u))_{i=1}^r$, covariance $\operatorname{diag}(p)-pp^T$;
+\item for $i<j\le r$ with $p_i=p_j=p$, a circular complex Gaussian of mean $D_{ji}(u)$ and variance $p$ (each real quadrature has variance $p/2$);
+\item for $i<j\le r$ with $p_i>p_j$, a displaced thermal oscillator with amplitude $D_{ji}(u)/\sqrt{p_i-p_j}$ and mean thermal occupation $p_j/(p_i-p_j)$;
+\item for $i\le r<j$, a coherent oscillator of amplitude $D_{ji}(u)/\sqrt{p_i}$.
+\end{enumerate}
+Empty factors are omitted. In particular the Poisson register is trivial if $r=n$ or $E\equiv0$. Channels may depend on the fixed reference and local experiment but not on the true parameter.
+\end{theorem}
+
+The Gaussian displacement convention is $W(z)=\exp(za^\dagger-\bar z a)$. The theorem is for a fixed reference spectrum, not a uniform result as $p_r\downarrow0$. We give a quantitative bound for the rank separation; no overall polynomial rate at a degenerate positive spectrum is asserted.
+
+\section{Exact singular normal form}
+Write $\rho(x)$ in $P,Q$ blocks:
+\[
+\rho(x)=\begin{pmatrix}A_x&B_x^*\\B_x&C_x\end{pmatrix},\qquad
+L_x=\begin{pmatrix}I\\B_x A_x^{-1}\end{pmatrix}.
+\]
+Near zero $A_x$ is invertible and the Schur complement
+$F_x=C_x-B_xA_x^{-1}B_x^*$ is positive. The exact decomposition
+\[
+\rho(x)=L_xA_xL_x^*+(0\oplus F_x)
+\]
+is the finite-dimensional noncommutative Lebesgue decomposition \cite{fujiwara}. Positivity of $\langle v,C_xv\rangle$ for both signs of any direction and all $v\in Q\mathcal H$ implies $DC_0=0$. Taylor expansion yields
+\[
+F_{u/\sqrt N}=E(u)/N+o_U(N^{-1}).
+\]
+Here and below $o_U$ is uniform on compact $U$, by continuity of the derivatives. For $C^3$ the remainder is $O_U(N^{-3/2})$. Positivity of $F_x$ implies $E(u)\ge0$. Trace normalization gives $\tr H(u)=0$.
+
+Let $\sigma_x=L_xA_xL_x^*/(1-\tr F_x)$. This is a rank-$r$ state with reference $\rho_0$ and tangent $D$. Put $x=u/\sqrt N$, $q=\lambda(u)/N$, and
+\[
+\theta_{N,u}=(1-q)\sigma_x+E(u)/N.
+\]
+For sufficiently large $N$ this is a state, and telescoping tensor powers gives
+\begin{equation}\label{eq:norm}
+d_1(\rho(x)^{\otimes N},\theta_{N,u}^{\otimes N})
+\le N\norm{F_x-E(u)/N}_1=:\epsilon_N(u)=o_U(1).
+\end{equation}
+The two summands of $\theta_{N,u}$ are not necessarily orthogonal.
+
+We use two purification estimates. For normalized Hilbert--Schmidt amplitudes $V,W$, with states $VV^*,WW^*$, contraction of pure-state trace distance yields
+\[
+d_1((VV^*)^{\otimes l},(WW^*)^{\otimes l})\le\sqrt l\,\norm{V-W}_2.
+\]
+Indeed $1-|\langle V,W\rangle|^{2l}\le l(1-|\langle V,W\rangle|^2)\le l\norm{V-W}_2^2$. The amplitude $L_x A_x^{1/2}/\sqrt{1-\tr F_x}$ is $C^2$, and hence for a fixed local constant $c$,
+\begin{equation}\label{eq:near}
+d_1(\sigma_x^{\otimes l},\rho_0^{\otimes l})\le c\sqrt l\,\norm{x}.
+\end{equation}
+Define $Z(x)=B(x)A^{-1}$, extended by zero outside the support-to-kernel block, $K(x)=Z(x)-Z(x)^*$, and the canonical fixed-rank model
+\[
+s_x=e^{K(x)}(A+H(x))e^{-K(x)}.
+\]
+Here the bracket is extended by zero on $Q$. Its amplitude $e^{K(x)}(A+H(x))^{1/2}$ has the same value and first derivative as that of $\sigma_x$: the off-support derivative is $B(x)A^{-1/2}$, the on-support derivative is that of the positive square root of $A+H(x)$. The difference is $O(\norm{x}^2)$, so replacing $\sigma_x^{\otimes N}$ by $s_x^{\otimes N}$ costs $O_U(N^{-1/2})$.
+
+\section{Mark-preserving rank detection}
+Assume $r<n$; the rank-splitting step is trivial for full rank. On $m$ copies let $R_m$ project onto Schur--Weyl sectors indexed by partitions with more than $r$ rows. This is a central orthogonal projector in the permutation algebra. It annihilates $\sigma^{\otimes m}$ for every state of rank at most $r$, independently of the support.
+
+\begin{lemma}\label{lem:rank}
+Suppose a block contains one quantum mark on $Q\mathcal H$ at a uniformly random position and $m-1$ copies of $\rho_0$ on $P\mathcal H$. The probability of outcome $R_m$ equals
+\[
+1-\delta_m=
+\sum_{\nu\vdash m-1,\ \ell(\nu)\le r}
+ f^\nu s_\nu(p)\prod_{i=1}^r\frac{\nu_i+r-i}{\nu_i+r-i+1}.
+\]
+Here $f^\nu$ is the dimension of the symmetric-group irreducible representation and $s_\nu$ is the Schur polynomial. The probability is independent of the internal mark state. Conditional on success, a fixed extraction channel recovers the mark exactly, including correlations with an external reference. Moreover $\delta_m=O(m^{-1})$ and $m\delta_m\to\sum_{i=1}^r p_i^{-1}$.
+\end{lemma}
+\begin{proof}
+The subspace with exactly one $Q$ factor identifies with $Q\mathcal H$ tensored with the direct sum of $m$ copies of $(P\mathcal H)^{\otimes(m-1)}$. Under this identification permutations act as identity on the mark and as an induced representation on position and regular factors. In the Schur decomposition of the regular product state the Specht factor is maximally mixed, with sector weight $f^\nu s_\nu(p)$. Uniform placement produces the maximally mixed induced Specht factor of dimension $mf^\nu$, with the regular multiplicity-space state unaffected.
+
+The branching rule adds one box to $\nu$. Only adding a new $(r+1)$st row can produce outcome $R_m$, and this is possible exactly when $\nu_r>0$. The fraction is $f^{(\nu,1)}/(mf^\nu)$. The dimension formula
+\[
+f^\nu=(m-1)!\frac{\prod_{i<j}(l_i-l_j)}{\prod_i l_i!},
+\qquad l_i=\nu_i+r-i,
+\]
+gives the stated product: the new shifted row lengths are $(l_1+1,\ldots,l_r+1,1)$. If $\nu_r=0$ the product is zero. By permutation invariance the success probability is the same at each fixed mark position. Since the projector acts identically on the internal $Q$ factor, measuring the position of the unique $Q$ factor after success and retaining its state preserves the mark and any external reference. For other input sectors, define the extraction by measuring the $P/Q$ pattern and preparing a fixed fallback if there is not exactly one $Q$ factor. This defines a channel on the whole success subspace.
+
+For the error bound use
+\[
+1-\prod_i(1-(l_i+1)^{-1})\le\sum_i(l_i+1)^{-1}.
+\]
+Let $a=m-1$ and $p_*=\min_i p_i>0$. On $\nu_r/a\ge p_*/2$ the right side is at most $2r/(ap_*)$. For completeness the Schur weights obey
+\[
+ f^\nu s_\nu(p)\le (a+r)^{r(r-1)/2}
+ \exp[-aD_{\rm KL}(\nu/a\Vert p)].
+\]
+The multinomial dimension bound gives $f^\nu\le \exp[a H(\nu/a)]$. The highest-weight bound on Schur monomials, for nonincreasing $p_i$, gives $s_\nu(p)\le\dim V_\nu\prod_i p_i^{\nu_i}$, and the Weyl dimension formula bounds $\dim V_\nu$ by the displayed polynomial. These inequalities allow repeated positive $p_i$. There are at most $(a+1)^r$ partitions; Pinsker's inequality gives $D_{\rm KL}\ge p_*^2/8$ on the bad event. Thus its probability is exponentially small up to a polynomial. The same concentration argument yields $\nu/a\to p$ in probability. On the good event $m$ times the conditional failure is bounded and tends in probability to $\sum_i1/p_i$; the bad-event contribution vanishes even after multiplication by $m$. This proves both claims.
+\end{proof}
+
+\section{Two-way separation of the singular experiment}
+\begin{theorem}\label{thm:split}
+For compact $U$ the experiments $\{\rho(u/\sqrt N)^{\otimes N}\}$ and $\{\sigma_{u/\sqrt N}^{\otimes N}\otimes\Pi_{E(u)}\}$ have vanishing two-way deficiency. Under $C^3$ regularity the forward error is $O_U(N^{-1/3})$ and the reverse error $O_U(N^{-1/2})$.
+\end{theorem}
+\begin{proof}
+The input $\theta_{N,u}^{\otimes N}$ admits a latent Bernoulli mixture: each site is regular with probability $1-q$, otherwise holds $\eta=E(u)/\lambda(u)$, where the case $\lambda=0$ has no marks. The labels are used only in the analysis. Partition the sample into full blocks of size $m$ and a remainder of size less than $m$. Measure $\{I-R_m,R_m\}$ on each full block by the L\"uders instrument. Retain every good block without further measurement. In a bad block extract a mark by Lemma~\ref{lem:rank}, discard the remaining block and refill with $\rho_0^{\otimes m}$. Retain the remainder. Output the $N$ regular sites and the extracted marks ordered by block index. The maps use the known reference, not the true parameter.
+
+The probability of a rare site in the remainder or at least two in a full block is at most $(\lambda+\lambda^2/2)m/N$ by union bounds. Charge these branches distance one. For any other label pattern with $k$ defects, replace the $m-1$ regular sites in each contaminated block by reference copies \emph{for analysis only}. By \eqref{eq:near} the error is at most $kc\sqrt m\norm{x}$. Untouched clean blocks pass with certainty. For the modified input, all $k$ marks are recovered exactly except on an event of probability at most $k\delta_m$. The regular refill blocks can be compared with $\sigma_x^{\otimes m}$ at additional cost $kc\sqrt m\norm{x}$. Comparing to the desired product output separately on every latent pattern and averaging, $\mathbb E k=\lambda$ bounds the total cost. This comparison does not condition the target experiment on the measured success count.
+
+The ideal averaged mark state has binomial count and conditional marks $\eta^{\otimes k}$. Denote it by $\Pi_{N,E}$. Its distance from $\Pi_E$ equals the count total variation and is at most $\lambda^2/N$: compare each Bernoulli$(q)$ to Poisson$(q)$ at cost $q(1-e^{-q})\le q^2$, tensor, and sum counts. The forward bound is therefore
+\begin{align}
+ \epsilon_N(u)&+(\lambda+\lambda^2/2)m/N+\lambda\delta_m\notag\\
+ &+2c\lambda\norm{u}\sqrt{m/N}+\lambda^2/N .
+\end{align}
+For $m=\lfloor N^{1/3}\rfloor$ (and $N$ sufficiently large), all terms other than $\epsilon_N$ are $O_U(N^{-1/3})$.
+
+The reverse channel reads the count $k$, chooses a uniform subset of $k$ of the $N$ sites, discards the regular states at those sites, and places the ordered marks in increasing site order. If $k>N$, prepare a fixed fallback state. On $\sigma_x^{\otimes N}\otimes\Pi_{N,E}$ this returns exactly $\theta_{N,u}^{\otimes N}$. Contractivity and \eqref{eq:norm} give reverse error $\epsilon_N(u)+\lambda^2/N$. All channels are trace preserving on their entire domains, and all bounds are uniform since $\lambda$ and $\norm{u}$ are bounded on $U$.
+\end{proof}
+
+\section{Regular Gaussian equivalence at positive degeneracies}
+It remains to approximate the canonical $s_x^{\otimes N}$. If the positive eigenvalues of $A$ are distinct, use the strong fixed-rank LAN theorem of Lahiry and Nussbaum \cite[Theorem 3.3]{lahiry} (Theorem 3.2 for full rank). It gives channels uniformly on growing local coordinate boxes, hence on fixed compacts. The rank-one case is included (or follows from pure-state LAN \cite{pure}). For fixed distinct positive eigenvalues, their eigenvalue and rotation coordinates represent a tangent $D$ by diagonal shifts $D_{ii}$ and complex rotation parameters $D_{ji}/(p_i-p_j)$ in the anti-Hermitian generator. Their Gaussian displacements are $D_{ji}/\sqrt{p_i-p_j}$. Matching first derivatives of normalized amplitudes gives a tensor distance $O_U(N^{-1/2})$ to the canonical model; the constants need only be finite at the chosen spectrum.
+
+For repeated positive eigenvalues use a fixed diagonal trace-zero perturbation $V$ on $P$ with strictly decreasing entries inside each degenerate block, $\norm{V}_{\rm op}\le p_*/4$. Set $A_\varepsilon=A+\varepsilon V$ for sufficiently small $\varepsilon>0$, so the positive spectrum is simple and rank unchanged. Consider
+\[
+s_x^\varepsilon=e^{K(x)}(A_\varepsilon+H(x))e^{-K(x)}.
+\]
+The two replacement channels
+\begin{align*}
+F_\varepsilon(T)&=(1-\varepsilon)T+\varepsilon\tr(T)(A+V),\\
+R_\varepsilon(T)&=(1-\varepsilon)T+\varepsilon\tr(T)(A-(1-\varepsilon)V)
+\end{align*}
+are CPTP, and map $A$ to $A_\varepsilon$ and $A_\varepsilon$ to $A$, respectively, \emph{exactly}. This prevents a baseline error accumulating with $N$.
+
+Write $f(\rho,\sigma)=\norm{\sqrt\rho\sqrt\sigma}_1$ for root fidelity and $b=\sqrt{2-2f}$ for Bures distance. Comparing flagged purifications of the forward mixture with its replacement state also rotated by $e^{K(x)}$ costs at most $\sqrt\varepsilon\norm{e^{K(x)}-I}_{\rm op}$ in $b$. The rotated mixture has support matrix $A_\varepsilon+(1-\varepsilon)H(x)$. Both it and $A_\varepsilon+H(x)$ are at least $(p_*/2)I_P$ for sufficiently small $\norm{x}$ uniformly in $\varepsilon$. For positive $X,Y\ge aI$, the Sylvester equation for $\sqrt X-\sqrt Y$ gives
+\[
+\norm{\sqrt X-\sqrt Y}_2\le\norm{X-Y}_2/(2\sqrt a).
+\]
+Thus the remaining Bures cost is at most $\varepsilon\norm{H(x)}_2/(2\sqrt{p_*/2})$. The reverse comparison is identical with the other replacement state. Since $d_1\le b$ and $b(\rho^{\otimes N},\sigma^{\otimes N})\le\sqrt N b(\rho,\sigma)$, the directional errors for the product channels are bounded by
+\[
+\beta(\varepsilon)=\sqrt\varepsilon\sup_U\norm{K(u)}_{\rm op}
+ +\frac{\varepsilon\sup_U\norm{H(u)}_2}{2\sqrt{p_*/2}}.
+\]
+In particular the error vanishes with $\varepsilon$ independently of $N$.
+
+At fixed $\varepsilon$, the derivative of $s_x^\varepsilon$ is $H+[K,A_\varepsilon]$. The diagonal means and support off-diagonal derivatives remain those of $H$; the support-to-kernel derivative is $Z_{ji}p_i^\varepsilon$. Apply fixed-spectrum LAN to obtain $G^\varepsilon$. For a closing positive gap $\gamma=p_i^\varepsilon-p_j^\varepsilon$, the associated oscillator is displaced by $h/\sqrt\gamma$, $h=H_{ji}(u)$, with thermal occupation $p_j^\varepsilon/\gamma$. Its positive coherent-state mixture representation is
+\[
+\int |y/\sqrt\gamma\rangle\langle y/\sqrt\gamma|
+ \,d\CN(h,p_j^\varepsilon)(y).
+\]
+The representation follows by expanding coherent vectors in the number basis and integrating the circular Gaussian. Heterodyne measurement followed by scaling by $\sqrt\gamma$ gives exactly $\CN(h,p_i^\varepsilon)$: heterodyne adds one unit of circular amplitude variance. Conversely prepare $|y/\sqrt\gamma\rangle$ from a classical sample of $\CN(h,p)$, where $p$ is the common limiting eigenvalue. The two errors are bounded by the total variations of centered complex Gaussians of variances $(p_i^\varepsilon,p)$ and $(p,p_j^\varepsilon)$ respectively. These tend to zero independently of $h$, e.g.\ by the Gaussian relative entropy and Pinsker's inequality. This explicitly constructs both channels, rather than setting a zero gap in a divergent oscillator expression.
+
+For nonclosing thermal modes, the coherent mixture representation and Gaussian total variation give continuity in displacement and thermal occupation; for coherent modes use their pure-state overlap. The diagonal covariance converges and is positive definite on the trace-zero hyperplane. Finite tensor products of these comparisons give $\Delta(G^\varepsilon,G)\to0$ uniformly on compact $U$.
+
+Consequently
+\[
+\limsup_{N\to\infty}\Delta(\{s_{u/\sqrt N}^{\otimes N}\},\{G_u\})
+\le\beta(\varepsilon)+\Delta(G^\varepsilon,G).
+\]
+Send $\varepsilon\downarrow0$. Equivalently choose a sequence $\varepsilon_j\downarrow0$ and thresholds $N_j$ so that fixed-$\varepsilon_j$ LAN has error at most $1/j$ for all $N\ge N_j$, then use the corresponding channels on $N_j\le N<N_{j+1}$. This does not require any estimate uniform in the closing gap. Composing with Theorem~\ref{thm:split}, carrying the marks by the identity channel, proves Theorem~\ref{thm:main}.
+
+\section{Operational consequences}
+\subsection{Singular mass and Gaussian adequacy}
+The tensor property of the established Lebesgue decomposition \cite{fujiwara} can be seen directly: every term other than $(L_xA_xL_x^*)^{\otimes N}$ in the product expansion is positive and supported outside $P^{\otimes N}$. The regular term is the absolutely continuous part; its trace is $(1-\tr F_x)^N$. Hence the singular mass tends to $1-e^{-\lambda(u)}$, the probability of a nonempty limiting mark register. This is not the probability obtained by simply measuring $P^{\otimes N}$, since the regular support rotates. Conventional weak LAN contiguity conditions exclude surviving singular mass \cite{fujiwara,review}; the present result retains it.
+
+For a Hermitian tangent $T$ with $QTQ=0$ set
+\[
+J(T)=2\sum_{i,j:p_i+p_j>0}\frac{|T_{ij}|^2}{p_i+p_j}.
+\]
+The ordinary fixed-rank Bures metric (or the Gaussian factor formulas) gives $f(G_u,G_v)=\exp[-J(D(u)-D(v))/8]$. For the Poisson factors, tensor multiplicativity and the sum over count sectors give
+\[
+ f(\Pi_E,\Pi_F)=\exp[-(\tr E+\tr F)/2+\norm{\sqrt E\sqrt F}_1],
+\]
+as in \cite{tsang}. Thus the limiting pairwise root fidelity is
+\[
+ f_\infty(u,v)=
+ \exp\big[-J(D(u)-D(v))/8-(\lambda(u)+\lambda(v))/2
+       +\norm{\sqrt{E(u)}\sqrt{E(v)}}_1\big].
+\]
+The formula also follows as a limit of original pair fidelities by the two channels, monotonicity, and continuity.
+
+\begin{corollary}\label{cor:gauss}
+On a symmetric compact neighborhood of zero, the limiting experiment is equivalent in both directions with zero deficiency to an ordinary fixed-covariance Gaussian shift with linear displacement if and only if $E$ vanishes identically.
+\end{corollary}
+\begin{proof}
+Sufficiency is Theorem~\ref{thm:main}. For necessity write $J_u=J(D(u))$. Since $E(-u)=E(u)$,
+\[
+f_\infty(0,u)=e^{-J_u/8-\lambda(u)/2},\qquad
+f_\infty(u,-u)=e^{-J_u/2}.
+\]
+Every ordinary linear fixed-covariance Gaussian shift satisfies $f_g(u,-u)=f_g(0,u)^4$. Mutual statistical simulation, even with errors tending to zero, preserves all pair fidelities by monotonicity and continuity. Therefore any $\lambda(u)>0$ contradicts equivalence. A quadratic homogeneous operator polynomial vanishing on a neighborhood is identically zero.
+\end{proof}
+More quantitatively put $g=e^{-J_u/2}(1-e^{-2\lambda(u)})$. If two directional errors to such a Gaussian model are at most $\eta$, each corresponding pair fidelity differs by at most $2\sqrt{2\eta}$: use channel monotonicity and $|f(a,b)-f(a',b')|\le b(a,a')+b(b,b')$, which follows by aligned purifications. As $|s^4-t^4|\le4|s-t|$ on $[0,1]$, $g\le10\sqrt{2\eta}$. Thus the two-way deficiency is at least $g^2/200$. This is a conservative bound, not an optimum. The three-point data recover the scalar leakage and the first-order metric separately; they do not determine the full operator intensity or classify all quantum channels.
+
+\subsection{A noncommuting mark example}
+Take $\mathcal H=\mathbb C^4$ with rank-two reference $\operatorname{diag}(p,1-p,0,0)$, $1/2<p<1$, and kernel basis $e_1,e_2$. For real $(a,b,z)$ let $F(a,b)=2|ae_1+be_2\rangle\langle ae_1+be_2|$. Choose a fixed anti-Hermitian generator $K$ mixing support and kernel and set $U_z=e^{zK}$. The analytic family
+\[
+ \rho(a,b,z)=U_z[(1-\tr F(a,b))\rho_0+F(a,b)]U_z^*
+\]
+is positive for sufficiently small $(a,b,z)$ and has $E(a,b,z)=F(a,b)$, since the Schur complement subtracts precisely the quadratic support rotation. Compare local parameters $(1,0,z)$ and $(1/\sqrt2,1/\sqrt2,z)$ with an unknown common bounded $z$. The Gaussian factors coincide; the count distributions are both Poisson$(2)$; the single marks have squared overlap $1/2$. A count-only or Gaussian-only decision cannot distinguish them. The full limiting experiment has half trace distance
+\[
+d_1=e^{-2}\sum_{k=0}^\infty\frac{2^k}{k!}\sqrt{1-2^{-k}}
+=0.7339268358\ldots.
+\]
+The equal-prior success probability is $0.8669634179\ldots$, uniformly in the shared nuisance, attained by the count-conditioned Helstrom measurement on the marks. Theorem~\ref{thm:main} transfers this performance to the original experiment up to $o(1)$; the reverse channel supplies the matching bound for each common nuisance value. More generally pulling back measurements through both channels transfers risks for all bounded losses, with error at most the loss range times the corresponding uniform half trace error.
+
+\section{Scope}
+A rotating pure family may have quadratic reference-kernel population while $E=0$; the raw kernel population is not the singular intensity. Conversely the one-sided family $\operatorname{diag}(1-x,x)$, $x\ge0$, has a diverging expected rare count at $x=u/\sqrt N$ for $u>0$ and requires a different scale ($x=u/N$ for a finite Poisson count). Our assumptions are therefore essential. The argument does not cover reference spectra approaching zero with $N$, infinite-dimensional reference states, correlated copies, arbitrary quantum channel experiments, Fisher derivative convergence, or unbounded-loss transfer. The channel construction is an existence and statistical-equivalence result, not a circuit complexity result. The degenerate-spectrum step does not supply a global polynomial rate.
+
+\section*{Research and reproducibility statement}
+This is analytical research with component-level floating-point verification of the Schur branching ratios, rare-mark extraction, singular decomposition, spectral perturbation estimates and Gaussian limits. The numerical checks do not replace the mathematical proof or certify the complete infinite-copy channels. AI assistance was used in mathematical development and drafting. No experimental data are asserted.
+
+\begin{thebibliography}{9}
+\bibitem{guta} M. Gu\c{t}\u{a} and A. Jen\v{c}ov\'a, Local asymptotic normality in quantum statistics, Commun. Math. Phys. \textbf{276}, 341--379 (2007).
+\bibitem{kahn} J. Kahn and M. Gu\c{t}\u{a}, Local asymptotic normality for finite dimensional quantum systems, Commun. Math. Phys. \textbf{289}, 597--652 (2009), arXiv:0804.3876.
+\bibitem{lahiry} S. Lahiry and M. Nussbaum, Minimax estimation of low-rank quantum states and their linear functionals, Bernoulli \textbf{30}, 610--635 (2024), \href{https://doi.org/10.3150/23-BEJ1610}{doi:10.3150/23-BEJ1610}.
+\bibitem{pure} C. Butucea, M. Gu\c{t}\u{a} and M. Nussbaum, Local asymptotic equivalence of pure states ensembles and quantum Gaussian white noise, Ann. Statist. \textbf{46}, 3676--3706 (2018), \href{https://doi.org/10.1214/17-AOS1672}{doi:10.1214/17-AOS1672}.
+\bibitem{fujiwara} A. Fujiwara and K. Yamagata, Noncommutative Lebesgue decomposition and contiguity with applications in quantum statistics, Bernoulli \textbf{26}, 2105--2142 (2020), \href{https://doi.org/10.3150/19-BEJ1185}{doi:10.3150/19-BEJ1185}.
+\bibitem{tsang} M. Tsang, Poisson quantum information, Quantum \textbf{5}, 527 (2021), \href{https://doi.org/10.22331/q-2021-08-19-527}{doi:10.22331/q-2021-08-19-527}.
+\bibitem{keyl} M. Keyl and R. F. Werner, Estimating the spectrum of a density operator, Phys. Rev. A \textbf{64}, 052311 (2001).
+\bibitem{odonnell} R. O'Donnell and J. Wright, Quantum spectrum testing, arXiv:1501.05028 (2015).
+\bibitem{review} A. Fujiwara, Foundations of quantum local asymptotic normality via information geometry (2026), \href{https://doi.org/10.1007/s41884-026-00207-5}{doi:10.1007/s41884-026-00207-5}.
+\end{thebibliography}
+\end{document}
