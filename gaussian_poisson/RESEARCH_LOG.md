@@ -31,3 +31,6 @@ Future entries must record precise claims, proof status, source links, actual te
 - User requires one elegant, intuitive, self-contained, rigorous submission manuscript rather than multiple papers or alternate PDFs. Supersedes earlier companion-paper plan for this program only.
 - R2 adds exactly count-matched qubit rotation/leakage example, integrates CP03 exact pure-reference conversion theorem with arbitrary-channel proof, finite SDP and mutual-conversion interpretation. CP04 retained as internal notes only. No manuscript dependency on private files or supplemental PDF.
 - Source blob 47ac3c1d8576bab6ca87248828657a381a67f576, matched to local compile. Eleven pages, zero warnings/overfull boxes/unresolved references, all rendered pages inspected; independent clean rebuild pixel-identical at 130 dpi. Six numerical validators rerun PASS. Final PDF delivered separately. See checkpoints/CP09.md. No independent AI assessment or AIRR submission asserted.
+
+## 2026-12-07 — CP10 authorship correction
+- User explicitly requires Anonymous author, no affiliation or business attribution; overrides historical pseudonymous policy. Only author and PDF author metadata changed; 11-page rebuild clean, pages 2–11 pixel-identical. See checkpoints/CP10.md. Sole submission PDF: Gaussian_Poisson_Anonymous.pdf. No scientific changes or submission.

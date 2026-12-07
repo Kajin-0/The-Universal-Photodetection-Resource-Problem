@@ -1,6 +1,6 @@
 # Gaussian–Poisson local asymptotic equivalence
 
-Research started 2026-12-07. Current canonical checkpoint: CP09. Sole canonical AIRR-facing manuscript: manuscript/main.tex (R2). See CURRENT_STATE.md and CP09.
+Research started 2026-12-07. Current canonical checkpoint: CP10. Sole canonical AIRR-facing manuscript: manuscript/main.tex (Anonymous authorship). See CURRENT_STATE.md and CP10.
 
 - [AGENTS.md](AGENTS.md): mandatory recovery and preservation rules.
 - [CURRENT_STATE.md](CURRENT_STATE.md): canonical theorem, scope, proof dependencies and work order.
