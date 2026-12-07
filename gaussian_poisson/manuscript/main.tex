@@ -2,6 +2,7 @@
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb,amsthm,mathtools}
 \usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Gaussian--Poisson Local Asymptotic Equivalence at Quantum Rank-Changing Boundaries},pdfauthor={Kajin}}
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{corollary}[theorem]{Corollary}
@@ -28,9 +29,10 @@ We prove the equivalence by first separating the rank change from a regular fixe
 \section{Main theorem}
 Let $\mathcal H=\mathbb C^n$ and let $\rho(x)$ be a $C^2$ density-matrix family on an open neighborhood of $0$ in $\mathbb R^d$. Put $\rho_0=\rho(0)$, $P=\operatorname{supp}\rho_0$, $Q=I-P$, $r=\operatorname{rank}\rho_0$, and $A=\rho_0|_{P\mathcal H}$. Fix an eigenbasis with $p_1\geq\cdots\geq p_r>0$ and $p_j=0$ for $j>r$. Write
 \[
-D(u)=D\rho(0)[u],\quad H(u)=PD(u)P,\quad B(u)=QD(u)P,
-\qquad
-E(u)=\tfrac12 QD^2\rho(0)[u,u]Q-B(u)A^{-1}B(u)^*.
+\begin{aligned}
+D(u)&=D\rho(0)[u],\quad H(u)=PD(u)P,\quad B(u)=QD(u)P,\\
+E(u)&=\tfrac12 QD^2\rho(0)[u,u]Q-B(u)A^{-1}B(u)^*.
+\end{aligned}
 \]
 Two-sided positivity implies $QD(u)Q=0$ and $E(u)\geq0$, as proved below. Set $\lambda(u)=\tr E(u)$. For any positive $F$ on $Q\mathcal H$, define the state
 \[
@@ -158,7 +160,7 @@ The reverse channel reads the count $k$, chooses a uniform subset of $k$ of the 
 \section{Regular Gaussian equivalence at positive degeneracies}
 It remains to approximate the canonical $s_x^{\otimes N}$. If the positive eigenvalues of $A$ are distinct, use the strong fixed-rank LAN theorem of Lahiry and Nussbaum \cite[Theorem 3.3]{lahiry} (Theorem 3.2 for full rank). It gives channels uniformly on growing local coordinate boxes, hence on fixed compacts. The rank-one case is included (or follows from pure-state LAN \cite{pure}). For fixed distinct positive eigenvalues, their eigenvalue and rotation coordinates represent a tangent $D$ by diagonal shifts $D_{ii}$ and complex rotation parameters $D_{ji}/(p_i-p_j)$ in the anti-Hermitian generator. Their Gaussian displacements are $D_{ji}/\sqrt{p_i-p_j}$. Matching first derivatives of normalized amplitudes gives a tensor distance $O_U(N^{-1/2})$ to the canonical model; the constants need only be finite at the chosen spectrum.
 
-For repeated positive eigenvalues use a fixed diagonal trace-zero perturbation $V$ on $P$ with strictly decreasing entries inside each degenerate block, $\norm{V}_{\rm op}\le p_*/4$. Set $A_\varepsilon=A+\varepsilon V$ for sufficiently small $\varepsilon>0$, so the positive spectrum is simple and rank unchanged. Consider
+For repeated positive eigenvalues put $p_*=\min_{i\le r}p_i>0$. Use a fixed diagonal trace-zero perturbation $V$ on $P$ with strictly decreasing entries inside each degenerate block, $\norm{V}_{\rm op}\le p_*/4$. Set $A_\varepsilon=A+\varepsilon V$ for sufficiently small $\varepsilon>0$, so the positive spectrum is simple and rank unchanged. Consider
 \[
 s_x^\varepsilon=e^{K(x)}(A_\varepsilon+H(x))e^{-K(x)}.
 \]
@@ -204,7 +206,11 @@ For a Hermitian tangent $T$ with $QTQ=0$ set
 \[
 J(T)=2\sum_{i,j:p_i+p_j>0}\frac{|T_{ij}|^2}{p_i+p_j}.
 \]
-The ordinary fixed-rank Bures metric (or the Gaussian factor formulas) gives $f(G_u,G_v)=\exp[-J(D(u)-D(v))/8]$. For the Poisson factors, tensor multiplicativity and the sum over count sectors give
+The ordinary fixed-rank Bures metric (or the Gaussian factor formulas) gives
+\[
+f(G_u,G_v)=\exp[-J(D(u)-D(v))/8].
+\]
+For the Poisson factors, tensor multiplicativity and the sum over count sectors give
 \[
  f(\Pi_E,\Pi_F)=\exp[-(\tr E+\tr F)/2+\norm{\sqrt E\sqrt F}_1],
 \]
@@ -247,6 +253,7 @@ A rotating pure family may have quadratic reference-kernel population while $E=0
 \section*{Research and reproducibility statement}
 This is analytical research with component-level floating-point verification of the Schur branching ratios, rare-mark extraction, singular decomposition, spectral perturbation estimates and Gaussian limits. The numerical checks do not replace the mathematical proof or certify the complete infinite-copy channels. AI assistance was used in mathematical development and drafting. No experimental data are asserted.
 
+\clearpage
 \begin{thebibliography}{9}
 \bibitem{guta} M. Gu\c{t}\u{a} and A. Jen\v{c}ov\'a, Local asymptotic normality in quantum statistics, Commun. Math. Phys. \textbf{276}, 341--379 (2007).
 \bibitem{kahn} J. Kahn and M. Gu\c{t}\u{a}, Local asymptotic normality for finite dimensional quantum systems, Commun. Math. Phys. \textbf{289}, 597--652 (2009), arXiv:0804.3876.

@@ -16,3 +16,8 @@ Future entries must record precise claims, proof status, source links, actual te
 - Integrated flagship proof with explicit forward/reverse channels, degeneracy bridge, published LAN coordinate check, Gaussian adequacy obstruction and illustrative nuisance example.
 - Fresh local six-validator run: 6/6 exit 0. Results in results/CP07_validation.md.
 - Manuscript source in manuscript/main.tex; reproducibility notes in manuscript/REPRODUCIBILITY.md. Build/render and fresh independent assessment pending. No submission; CP03/04 parked.
+
+## 2026-12-07 — CP07 R1 build closure
+- Recovered exact R0 source (Git blob verified), corrected two overfull lines, clarified local notation and finalized PDF metadata/bibliography layout.
+- Nine-page PDF: clean compile and visual audit PASS; fresh rebuild and package build pixel-identical at 200 dpi. Source SHA recorded in results/CP07_R1_build.md.
+- CP08 adversarial assessment and novelty collision audit remain pending; no submission.
