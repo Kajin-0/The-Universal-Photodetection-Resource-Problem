@@ -21,3 +21,8 @@ Future entries must record precise claims, proof status, source links, actual te
 - Recovered exact R0 source (Git blob verified), corrected two overfull lines, clarified local notation and finalized PDF metadata/bibliography layout.
 - Nine-page PDF: clean compile and visual audit PASS; fresh rebuild and package build pixel-identical at 200 dpi. Source SHA recorded in results/CP07_R1_build.md.
 - CP08 adversarial assessment and novelty collision audit remain pending; no submission.
+
+## 2026-12-07 — CP08 exact-source reproduction and bounded audit
+- Verified canonical R1 source blob and built from exact source; 9 pages, 0 warnings/overfull boxes, clean fresh ZIP rebuild with 0 changed rendered pages at 160 dpi.
+- Fresh run of six validators: 6/6 exit 0. Bounded proof inspection and direct published fixed-rank LAN dependency recheck found no blocking defect; not independent assessment or originality certification.
+- See checkpoints/CP08.md. Canonical manuscript source unchanged. Independent mathematical assessment and targeted novelty investigation remain the next gate. No submission.
