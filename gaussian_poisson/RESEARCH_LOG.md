@@ -34,3 +34,6 @@ Future entries must record precise claims, proof status, source links, actual te
 
 ## 2026-12-07 — CP10 authorship correction
 - User explicitly requires Anonymous author, no affiliation or business attribution; overrides historical pseudonymous policy. Only author and PDF author metadata changed; 11-page rebuild clean, pages 2–11 pixel-identical. See checkpoints/CP10.md. Sole submission PDF: Gaussian_Poisson_Anonymous.pdf. No scientific changes or submission.
+
+## 2026-12-07 — CP11 extreme adversarial assessment
+- Exact anonymous CP10 manuscript/source inspected, published fixed-rank LAN dependency rechecked, targeted prior-art recheck. No fatal mathematical defect found; explicit shared amplitude gauge, prior-art comparisons, and definition precision recommended. Suggested compact realizability and phase-sensitive comparison consequences. Technical score 8.3/10; provisional AIRR-scale importance 6.0/10, not official. See checkpoints/CP11.md. Manuscript unchanged, no submission or independent assessment claimed.
