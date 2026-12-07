@@ -11,15 +11,26 @@
 \newcommand{\TV}{\operatorname{TV}}
 \newcommand{\norm}[1]{\left\|#1\right\|}
 \title{Gaussian--Poisson Local Asymptotic Equivalence at Quantum Rank-Changing Boundaries}
-\author{Kajin\\Independent research}
+\author{Kajin}
 \date{December 7, 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
-We establish a two-way local asymptotic equivalence for finite-dimensional, twice continuously differentiable i.i.d. quantum state families at a known reference state of arbitrary rank. On compact local parameter sets at scale $N^{-1/2}$, the limiting experiment is a product of a regular Gaussian shift and a quantum Poisson experiment whose operator intensity is the quadratic coefficient of the singular component of the noncommutative Lebesgue decomposition. The central construction uses a collective rank measurement to extract rare quantum marks without measuring the regular support of uncontaminated blocks. A reverse channel reinserts marks at randomized sites. A spectral perturbation argument extends the Gaussian component to repeated positive reference eigenvalues without requiring gap-uniform local asymptotic normality. The result transfers bounded-loss decision problems and gives a three-point fidelity obstruction to ordinary linear Gaussian shift equivalence whenever the quadratic singular intensity is nonzero. The assumptions exclude generic one-sided linear rank changes and reference spectra depending on sample size.
+We establish a two-way local asymptotic equivalence for finite-dimensional, twice continuously differentiable i.i.d. quantum state families at a known reference state of arbitrary rank. On compact local parameter sets at scale $N^{-1/2}$, the limiting experiment is a product of a regular Gaussian shift and a quantum Poisson experiment whose operator intensity is the quadratic coefficient of the singular component of the noncommutative Lebesgue decomposition. The central construction uses a collective rank measurement to extract rare quantum marks without measuring the regular support of uncontaminated blocks. A reverse channel reinserts marks at randomized sites. A spectral perturbation argument extends the Gaussian component to repeated positive reference eigenvalues without requiring gap-uniform local asymptotic normality. The result transfers bounded-loss decision problems and gives a three-point fidelity obstruction to ordinary linear Gaussian shift equivalence whenever the quadratic singular intensity is nonzero. For pure references we also characterize exact statistical conversion between these hybrid experiments, showing that coherent information may be converted into rare-event information but not recovered from it. The assumptions exclude generic one-sided linear rank changes and reference spectra depending on sample size.
 \end{abstract}
 
-\section{Introduction}
+\section{Introduction: two ways to depart from a quantum state}
+Consider a two-level system initially in $|0\rangle$. A small coherent rotation and a small incoherent population transfer can both put probability $\sin^2 x$ in $|1\rangle$. They are nevertheless physically distinct:
+\[
+\begin{aligned}
+\rho_{\rm rot}(x)&=|v_x\rangle\langle v_x|,
+& |v_x\rangle&=\cos x\,|0\rangle+\sin x\,|1\rangle,\\
+\rho_{\rm leak}(x)&=\cos^2 x\,|0\rangle\langle0|+\sin^2 x\,|1\rangle\langle1|.
+\end{aligned}
+\]
+The reference-basis count distributions are exactly equal. At $x=u/\sqrt N$ both produce an expected $u^2+o(1)$ excitations if each copy is measured in the reference basis. Yet the rotation retains the sign of $u$ in a collective coherent amplitude, while the leakage retains only its squared magnitude in a rare-event count. Measuring excitation number alone conceals this distinction. The former has a coherent-state limit, the latter a Poisson count of mean $u^2$. A general perturbation can carry both kinds of information simultaneously. Our central question is whether they can be separated \emph{reversibly as statistical experiments}, not merely identified in their marginal distributions.
+
+
 Strong quantum local asymptotic normality (LAN) relates local i.i.d.\ state experiments to classical and quantum Gaussian shifts \cite{guta,kahn,lahiry}. The fixed-rank setting admits both thermal and coherent modes. At a rank-changing boundary, a distinct mechanism is possible: a probability of order $N^{-1}$ per copy can produce a finite number of rare outcomes in $N$ copies. Such outcomes can carry internal, noncommuting quantum information.
 
 The noncommutative Lebesgue decomposition of Fujiwara and Yamagata \cite{fujiwara} already identifies the singular component and its role in contiguity for weak quantum LAN. Quantum Poisson information and its intensity-operator representation were developed by Tsang \cite{tsang}. Our question is whether the singular component can be retained alongside the regular Gaussian experiment in a \emph{two-way}, parameter-independent operational approximation. A convex decomposition by itself does not answer this question: its latent labels are not accessible measurements, and measuring the reference support on every copy can destroy coherent information.
@@ -88,7 +99,7 @@ For sufficiently large $N$ this is a state, and telescoping tensor powers gives
 d_1(\rho(x)^{\otimes N},\theta_{N,u}^{\otimes N})
 \le N\norm{F_x-E(u)/N}_1=:\epsilon_N(u)=o_U(1).
 \end{equation}
-The two summands of $\theta_{N,u}$ are not necessarily orthogonal.
+The two summands of $\theta_{N,u}$ are not necessarily orthogonal. The operator $E(u)$ subtracts the kernel population forced by motion of the original support from the actual kernel population. In particular, the rotation in the introduction has $E=0$, while the leakage model has $E(u)=u^2|1\rangle\langle1|$. The subtraction, not raw population in the kernel, defines the rare-event intensity.
 
 We use two purification estimates. For normalized Hilbert--Schmidt amplitudes $V,W$, with states $VV^*,WW^*$, contraction of pure-state trace distance yields
 \[
@@ -247,13 +258,56 @@ d_1=e^{-2}\sum_{k=0}^\infty\frac{2^k}{k!}\sqrt{1-2^{-k}}
 \]
 The equal-prior success probability is $0.8669634179\ldots$, uniformly in the shared nuisance, attained by the count-conditioned Helstrom measurement on the marks. Theorem~\ref{thm:main} transfers this performance to the original experiment up to $o(1)$; the reverse channel supplies the matching bound for each common nuisance value. More generally pulling back measurements through both channels transfers risks for all bounded losses, with error at most the loss range times the corresponding uniform half trace error.
 
+\section{Conversion of coherent and rare-event information}
+For a pure reference, the regular factor in Theorem~\ref{thm:main} is a coherent state. This allows a stronger characterization than pairwise fidelity: an exact criterion for when one local experiment can simulate another. All channels below are parameter independent and may be arbitrary quantum channels, not only Gaussian operations.
+
+Let $z:\mathbb R^d\to\mathcal K$ be real linear, and let $E(u)\ge0$ be a homogeneous quadratic operator polynomial on a finite-dimensional mark space $\mathcal V$. Define $\omega_u=|z(u)\rangle\langle z(u)|\otimes\Pi_{E(u)}$ on bosonic Fock space times the ordered mark register. Here $|z\rangle=e^{-\|z\|^2/2}\bigoplus_{k\ge0}z^{\otimes k}/\sqrt{k!}$ is a normalized coherent vector. Use primes for a second such model, allowing different coherent and mark dimensions. Suppose the parameter set contains a neighborhood of zero.
+
+\begin{theorem}\label{thm:conversion}
+There exists a channel taking $\omega_u$ to $\omega'_u$ for every $u$ if and only if there exist a complex-linear map $L:\mathcal K\to\mathcal K'$ and completely positive maps $\Phi:\mathcal B(\mathcal V)\to\mathcal B(\mathcal V')$, $\Psi:\mathcal B(\mathcal K)\to\mathcal B(\mathcal V')$ satisfying
+\begin{align}
+z'(u)&=Lz(u),\\
+E'(u)&=\Phi(E(u))+\Psi(z(u)z(u)^*),\\
+L^*L+\Psi^*(I)&\le I,\qquad \Phi^*(I)\le I.
+\end{align}
+Here the adjoint of a CP map is taken for the trace pairing. The same criterion characterizes zero one-way deficiency, including when the infimum over channels is not attained a priori.
+\end{theorem}
+\begin{proof}
+Write $o$ for the joint vacuum, $c(z)$ for a coherent one-particle vector with vacuum marks, and $m(v)$ for a one-mark vector with coherent vacuum. These last two subspaces are orthogonal to one another and to $o$. With $z=z(u)$, $E=E(u)$, the trace-norm expansion is
+\begin{align*}
+\omega_{tu}={}&|o\rangle\langle o|+t(|c(z)\rangle\langle o|+|o\rangle\langle c(z)|)\\
+ &+t^2\big[|c(z)\rangle\langle c(z)|+mEm^*-(\|z\|^2+\tr E)|o\rangle\langle o|\\
+ &\hspace{18mm}+|c_2(z)\rangle\langle o|+|o\rangle\langle c_2(z)|\big]+O(|t|^3),
+\end{align*}
+where $c_2(z)=z^{\otimes2}/\sqrt2$ in the coherent two-particle sector. This follows from the exponential series for the coherent vector and the Poisson weights; sectors with two or more marks have weight $O(t^4)$. The embeddings $c,m$ are isometric.
+
+For necessity, let $V$ be a Stinespring isometry of the channel. Since the joint vacuum maps to a pure vacuum, $Vo=o'\otimes e$ for some unit environment vector $e$. Project $Vc$ onto the output coherent one-particle space tensored with $e$ to obtain $L$. Project $Vc$ and $Vm$ onto the output one-mark space tensored with the full environment to obtain operators $B,C$, respectively. Define $\Psi(X)=\tr_{\rm env}(BXB^*)$ and $\Phi(Y)=\tr_{\rm env}(CYC^*)$. The first-order coherent-vacuum block gives $z'=Lz$. The second-order one-mark diagonal block gives $E'=\Phi(E)+\Psi(zz^*)$: terms with a vacuum on either side vanish in this projection. The defining projections for $L,B$ are orthogonal, so $L^*L+B^*B\le I$; also $C^*C\le I$. These are exactly the stated constraints.
+
+For zero deficiency, take a sequence of channels with vanishing uniform error on a ball around zero. Compress the input to the vacuum, coherent one- and two-particle spaces, and the one-mark space, mapping the discarded trace to vacuum. This changes $\omega_{tu}$ by $O(|t|^3)$ in trace norm. Compress the output to the vacuum, coherent one-particle and one-mark spaces with the same rule. The resulting finite-dimensional channels have a convergent subsequence of Choi matrices, with a channel as its limit. For each fixed small $t$, the limit reproduces the compressed target up to $O(|t|^3)$; the vacuum is reproduced exactly. The relevant first- and second-order output blocks are unaffected by compression. Taking their Taylor coefficients gives the same constraints by the finite-dimensional Stinespring argument. The polynomial identities extend from the neighborhood to every $u$.
+
+For sufficiency, choose finite Kraus dilations $B,C$ of $\Psi,\Phi$. Extend $(L,B)$ to an isometry by adding the loss operator $(I-L^*L-B^*B)^{1/2}$. Its bosonic second quantization sends a coherent input to a product of coherent vectors on the three output legs. Discard the loss leg. Measure total particle number on the $B$ leg, embed each symmetric tensor into its ordered tensor power, and trace out each environment factor. The count is Poisson with mean $\|Bz\|^2$ and the conditional marks are tensor powers of the normalized $\Psi(zz^*)$. This gives exactly $\Pi_{\Psi(zz^*)}$ independently of $|Lz\rangle$.
+
+Apply the CP instrument with success map $\Phi$ and failure effect $I-\Phi^*(I)$ to the original marks, dropping failures. Conditional on a count, the trials are independent; Poisson thinning gives $\Pi_{\Phi(E)}$. Finally, for two independent marked Poisson registers with intensities $F,G$, uniformly interleave their ordered mark lists conditional on their counts. In the total-$k$ block, each word in $F,G$ has coefficient $e^{-\tr(F+G)}/k!$. Summing all words gives $(F+G)^{\otimes k}$, without a commutativity assumption. This constructs $\omega'_u$ exactly, including zero-intensity cases, by a single channel.
+\end{proof}
+
+In finite dimensions the criterion is a semidefinite feasibility problem: CP maps have positive Choi matrices, the polynomial identities are linear in their coefficients, and the shared coherent budget has the equivalent linear matrix inequality
+\[
+\begin{pmatrix}I-\Psi^*(I)&L^*\\L&I\end{pmatrix}\ge0.
+\]
+The identities need only be checked on coordinate directions and pairwise sums, by polarization. In particular two scalar models with coherent amplitudes $\sqrt a\,u$, $\sqrt{a'}\,u$ and scalar intensities $bu^2$, $b'u^2$ ($a,b,a',b'\ge0$) admit conversion from the first to the second exactly when
+\[
+a'\le a,\qquad a'+b'\le a+b.
+\]
+Necessity follows from the contraction and trace budgets. Sufficiency follows by retaining coherent strength $a'$, thinning the original intensity to $\min(b,b')$, and converting at most $a-a'$ of the coherent strength to supply the remainder. This gives a strict operational order even at fixed total strength $a+b$, for which the fidelity to the vacuum is identical. No rare-event contribution can generate a linear coherent amplitude, because its first derivative at the vacuum is zero.
+
+More generally mutual conversion forces equality of $\|z(u)\|$ and $\|z'(u)\|$ for all $u$. The coherent contraction is therefore isometric on the complex span of the amplitudes: the positive defect $I-L^*L$ annihilates every amplitude. Hence $\Psi(zz^*)=0$ on the model, and both directions must preserve the intensity trace. On the joint support of the intensities each CP mark conversion is trace preserving, because a finite positive sum of model intensities has full support there. Its outputs lie in the corresponding target support: every positive input on the joint support is dominated by a multiple of that sum. Conversely such an isometry and two trace-preserving mark conversions suffice. Thus the two sectors are not reversibly interchangeable. This comparison is specific to pure-reference hybrid limits; no analogous classification of faithful thermal baselines is asserted.
+
 \section{Scope}
 A rotating pure family may have quadratic reference-kernel population while $E=0$; the raw kernel population is not the singular intensity. Conversely the one-sided family $\operatorname{diag}(1-x,x)$, $x\ge0$, has a diverging expected rare count at $x=u/\sqrt N$ for $u>0$ and requires a different scale ($x=u/N$ for a finite Poisson count). Our assumptions are therefore essential. The argument does not cover reference spectra approaching zero with $N$, infinite-dimensional reference states, correlated copies, arbitrary quantum channel experiments, Fisher derivative convergence, or unbounded-loss transfer. The channel construction is an existence and statistical-equivalence result, not a circuit complexity result. The degenerate-spectrum step does not supply a global polynomial rate.
 
 \section*{Research and reproducibility statement}
-This is analytical research with component-level floating-point verification of the Schur branching ratios, rare-mark extraction, singular decomposition, spectral perturbation estimates and Gaussian limits. The numerical checks do not replace the mathematical proof or certify the complete infinite-copy channels. AI assistance was used in mathematical development and drafting. No experimental data are asserted.
+All claims in this article are analytical; the proofs are contained here apart from explicitly cited established results, in particular fixed-rank strong LAN. Component-level floating-point checks covered Schur branching ratios, rare-mark preservation, singular decomposition, the spectral bridge, and coherent/mark conversion identities. They are not interval-certified and do not establish the asymptotic theorems. No experimental data are asserted. AI assistance (OpenAI ChatGPT) was used for derivation, adversarial inspection, numerical verification and drafting. No independent formal proof certificate or historical priority certification is claimed.
 
-\clearpage
 \begin{thebibliography}{9}
 \bibitem{guta} M. Gu\c{t}\u{a} and A. Jen\v{c}ov\'a, Local asymptotic normality in quantum statistics, Commun. Math. Phys. \textbf{276}, 341--379 (2007).
 \bibitem{kahn} J. Kahn and M. Gu\c{t}\u{a}, Local asymptotic normality for finite dimensional quantum systems, Commun. Math. Phys. \textbf{289}, 597--652 (2009), arXiv:0804.3876.

@@ -26,3 +26,8 @@ Future entries must record precise claims, proof status, source links, actual te
 - Verified canonical R1 source blob and built from exact source; 9 pages, 0 warnings/overfull boxes, clean fresh ZIP rebuild with 0 changed rendered pages at 160 dpi.
 - Fresh run of six validators: 6/6 exit 0. Bounded proof inspection and direct published fixed-rank LAN dependency recheck found no blocking defect; not independent assessment or originality certification.
 - See checkpoints/CP08.md. Canonical manuscript source unchanged. Independent mathematical assessment and targeted novelty investigation remain the next gate. No submission.
+
+## 2026-12-07 — CP09 single-paper AIRR revision
+- User requires one elegant, intuitive, self-contained, rigorous submission manuscript rather than multiple papers or alternate PDFs. Supersedes earlier companion-paper plan for this program only.
+- R2 adds exactly count-matched qubit rotation/leakage example, integrates CP03 exact pure-reference conversion theorem with arbitrary-channel proof, finite SDP and mutual-conversion interpretation. CP04 retained as internal notes only. No manuscript dependency on private files or supplemental PDF.
+- Source blob 47ac3c1d8576bab6ca87248828657a381a67f576, matched to local compile. Eleven pages, zero warnings/overfull boxes/unresolved references, all rendered pages inspected; independent clean rebuild pixel-identical at 130 dpi. Six numerical validators rerun PASS. Final PDF delivered separately. See checkpoints/CP09.md. No independent AI assessment or AIRR submission asserted.
