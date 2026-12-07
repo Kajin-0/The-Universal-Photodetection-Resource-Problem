@@ -51,9 +51,9 @@ Two-sided positivity implies $QD(u)Q=0$ and $E(u)\geq0$, as proved below. Set $\
 \qquad
 \mathcal M=\bigoplus_{k=0}^{\infty}(Q\mathcal H)^{\otimes k}.
 \]
-The zero-particle space is $\mathbb C$. The register uses ordered tensor powers, not symmetric powers; its classical count is Poisson and conditional marks are independent states $F/\tr F$.
+The zero-particle space is $\mathbb C$. The register uses ordered tensor powers, not symmetric powers; its classical count is Poisson and conditional marks are independent states $F/\tr F$ when $\tr F>0$; otherwise the register is vacuum.
 
-For states set $d_1(\rho,\sigma)=\norm{\rho-\sigma}_1/2$. For experiments with common parameter set $U$, let $\delta(\mathcal E,\mathcal F)$ be the infimum over channels $T$ of $\sup_{u\in U}d_1(T(\rho_u),\sigma_u)$ and $\Delta=\max(\delta(\mathcal E,\mathcal F),\delta(\mathcal F,\mathcal E))$. Classical registers use the corresponding commutative algebra, with total variation as $d_1$.
+For states set $d_1(\rho,\sigma)=\norm{\rho-\sigma}_1/2$. For experiments with common parameter set $U$, let $\delta(\mathcal E,\mathcal F)$ be the infimum over channels $T$ of $\sup_{u\in U}d_1(T(\rho_u),\sigma_u)$ and $\Delta=\max(\delta(\mathcal E,\mathcal F),\delta(\mathcal F,\mathcal E))$. Classical registers use the corresponding commutative algebra, with total variation as $d_1$. Classical--quantum channels are the predual maps of normal unital completely positive maps on the corresponding von Neumann algebras.
 
 \begin{theorem}\label{thm:main}
 For every compact $U\subset\mathbb R^d$, the experiments
@@ -115,6 +115,12 @@ s_x=e^{K(x)}(A+H(x))e^{-K(x)}.
 \]
 Here the bracket is extended by zero on $Q$. Its amplitude $e^{K(x)}(A+H(x))^{1/2}$ has the same value and first derivative as that of $\sigma_x$: the off-support derivative is $B(x)A^{-1/2}$, the on-support derivative is that of the positive square root of $A+H(x)$. The difference is $O(\norm{x}^2)$, so replacing $\sigma_x^{\otimes N}$ by $s_x^{\otimes N}$ costs $O_U(N^{-1/2})$.
 
+\paragraph{Realizability.} Conversely, take any traceless Hermitian linear $H$, any linear support-to-kernel $B$, and any positive homogeneous quadratic operator polynomial $E$ on $Q$. The family
+\[
+\rho(x)=(1-\tr E(x))s_x+E(x)
+\]
+is a density matrix on a sufficiently small two-sided neighborhood and has the prescribed tangent and singular intensity. Indeed its regular summand has rank $r$ and zero Schur complement, and adding $E(x)$ changes only the kernel block. The scalar prefactor is positive near zero. Thus the positivity and tangent conditions used here are also sufficient; no Gram factorization of $E$ is required.
+
 \section{Mark-preserving rank detection}
 Assume $r<n$; the rank-splitting step is trivial for full rank. On $m$ copies let $R_m$ project onto Schur--Weyl sectors indexed by partitions with more than $r$ rows. This is a central orthogonal projector in the permutation algebra. It annihilates $\sigma^{\otimes m}$ for every state of rank at most $r$, independently of the support.
 
@@ -125,7 +131,7 @@ Suppose a block contains one quantum mark on $Q\mathcal H$ at a uniformly random
 \sum_{\nu\vdash m-1,\ \ell(\nu)\le r}
  f^\nu s_\nu(p)\prod_{i=1}^r\frac{\nu_i+r-i}{\nu_i+r-i+1}.
 \]
-Here $f^\nu$ is the dimension of the symmetric-group irreducible representation and $s_\nu$ is the Schur polynomial. The probability is independent of the internal mark state. Conditional on success, a fixed extraction channel recovers the mark exactly, including correlations with an external reference. Moreover $\delta_m=O(m^{-1})$ and $m\delta_m\to\sum_{i=1}^r p_i^{-1}$.
+Here $f^\nu$ is the dimension of the symmetric-group irreducible representation and $s_\nu$ is the Schur polynomial. The probability is independent of the internal mark state. Conditional on success of nonzero probability, a fixed extraction channel recovers the mark exactly, including correlations with an external reference. Moreover $\delta_m=O(m^{-1})$ and $m\delta_m\to\sum_{i=1}^r p_i^{-1}$.
 \end{lemma}
 \begin{proof}
 The subspace with exactly one $Q$ factor identifies with $Q\mathcal H$ tensored with the direct sum of $m$ copies of $(P\mathcal H)^{\otimes(m-1)}$. Under this identification permutations act as identity on the mark and as an induced representation on position and regular factors. In the Schur decomposition of the regular product state the Specht factor is maximally mixed, with sector weight $f^\nu s_\nu(p)$. Uniform placement produces the maximally mixed induced Specht factor of dimension $mf^\nu$, with the regular multiplicity-space state unaffected.
@@ -169,7 +175,7 @@ The reverse channel reads the count $k$, chooses a uniform subset of $k$ of the 
 \end{proof}
 
 \section{Regular Gaussian equivalence at positive degeneracies}
-It remains to approximate the canonical $s_x^{\otimes N}$. If the positive eigenvalues of $A$ are distinct, use the strong fixed-rank LAN theorem of Lahiry and Nussbaum \cite[Theorem 3.3]{lahiry} (Theorem 3.2 for full rank). It gives channels uniformly on growing local coordinate boxes, hence on fixed compacts. The rank-one case is included (or follows from pure-state LAN \cite{pure}). For fixed distinct positive eigenvalues, their eigenvalue and rotation coordinates represent a tangent $D$ by diagonal shifts $D_{ii}$ and complex rotation parameters $D_{ji}/(p_i-p_j)$ in the anti-Hermitian generator. Their Gaussian displacements are $D_{ji}/\sqrt{p_i-p_j}$. Matching first derivatives of normalized amplitudes gives a tensor distance $O_U(N^{-1/2})$ to the canonical model; the constants need only be finite at the chosen spectrum.
+It remains to approximate the canonical $s_x^{\otimes N}$. If the positive eigenvalues of $A$ are distinct, use the strong fixed-rank LAN theorem of Lahiry and Nussbaum \cite[Theorem 3.3]{lahiry} (Theorem 3.2 for full rank). It gives channels uniformly on growing local coordinate boxes, hence on fixed compacts. The rank-one case is included (or follows from pure-state LAN \cite{pure}). For fixed distinct positive eigenvalues, their eigenvalue and rotation coordinates represent a tangent $D$ by diagonal shifts $D_{ii}$ and complex rotation parameters $D_{ji}/(p_i-p_j)$ in the anti-Hermitian generator. Their Gaussian displacements are $D_{ji}/\sqrt{p_i-p_j}$. For clarity, use a common amplitude gauge for the two fixed-rank families: for either family with blocks $A_x,B_x,C_x$, its exact rank-$r$ factor is $W_x=L_xA_x^{1/2}$, since its Schur complement vanishes. The blocks of both families agree through first order, so smoothness of the inverse and positive square root gives an amplitude difference $O(\norm{x}^2)$. Both amplitudes have unit Hilbert--Schmidt norm. The purification estimate in Section 3 then gives a tensor distance $O_U(N^{-1/2})$; the constants need only be finite at the chosen spectrum.
 
 For repeated positive eigenvalues put $p_*=\min_{i\le r}p_i>0$. Use a fixed diagonal trace-zero perturbation $V$ on $P$ with strictly decreasing entries inside each degenerate block, $\norm{V}_{\rm op}\le p_*/4$. Set $A_\varepsilon=A+\varepsilon V$ for sufficiently small $\varepsilon>0$, so the positive spectrum is simple and rank unchanged. Consider
 \[
@@ -211,7 +217,7 @@ Send $\varepsilon\downarrow0$. Equivalently choose a sequence $\varepsilon_j\dow
 
 \section{Operational consequences}
 \subsection{Singular mass and Gaussian adequacy}
-The tensor property of the established Lebesgue decomposition \cite{fujiwara} can be seen directly: every term other than $(L_xA_xL_x^*)^{\otimes N}$ in the product expansion is positive and supported outside $P^{\otimes N}$. The regular term is the absolutely continuous part; its trace is $(1-\tr F_x)^N$. Hence the singular mass tends to $1-e^{-\lambda(u)}$, the probability of a nonempty limiting mark register. This is not the probability obtained by simply measuring $P^{\otimes N}$, since the regular support rotates. Conventional weak LAN contiguity conditions exclude surviving singular mass \cite{fujiwara,review}; the present result retains it.
+The tensor property of the established Lebesgue decomposition \cite{fujiwara} can be seen directly: every term other than $(L_xA_xL_x^*)^{\otimes N}$ in the product expansion is positive and supported outside $P^{\otimes N}$. The regular term is the absolutely continuous part; its trace is $(1-\tr F_x)^N$. Hence the singular mass tends to $1-e^{-\lambda(u)}$, the probability of a nonempty limiting mark register. This is not the probability obtained by simply measuring $P^{\otimes N}$, since the regular support rotates. Conventional weak LAN contiguity conditions exclude surviving singular mass \cite{fujiwara,review}; the present result retains it. In particular, the spin-$1/2$ example in \cite[Section 3.5]{review}, with mixing weight $1-e^{-\|x\|^\alpha}$, already establishes the weak-LAN threshold $\alpha>2$ (see also \cite[Section 7.3]{fujiwara}). At $\alpha=2$ its local limit here is a coherent mode of amplitude $(u_1+iu_2)/2$ and a scalar Poisson count of mean $\|u\|^2$. The threshold itself is not a new result.
 
 For a Hermitian tangent $T$ with $QTQ=0$ set
 \[
@@ -259,9 +265,9 @@ d_1=e^{-2}\sum_{k=0}^\infty\frac{2^k}{k!}\sqrt{1-2^{-k}}
 The equal-prior success probability is $0.8669634179\ldots$, uniformly in the shared nuisance, attained by the count-conditioned Helstrom measurement on the marks. Theorem~\ref{thm:main} transfers this performance to the original experiment up to $o(1)$; the reverse channel supplies the matching bound for each common nuisance value. More generally pulling back measurements through both channels transfers risks for all bounded losses, with error at most the loss range times the corresponding uniform half trace error.
 
 \section{Conversion of coherent and rare-event information}
-For a pure reference, the regular factor in Theorem~\ref{thm:main} is a coherent state. This allows a stronger characterization than pairwise fidelity: an exact criterion for when one local experiment can simulate another. All channels below are parameter independent and may be arbitrary quantum channels, not only Gaussian operations.
+For a pure reference, the regular factor in Theorem~\ref{thm:main} is a coherent state. This allows a stronger characterization than pairwise fidelity: an exact criterion for when one local experiment can simulate another. All channels below are parameter independent and may be arbitrary quantum channels, not only Gaussian operations. General quantum state transformations have been studied in \cite{chefles}; Poisson-preserving intensity maps are established in \cite[Section 5]{tsang}. The issue here is the joint necessary and sufficient conversion budget, not novelty of the individual channel operations.
 
-Let $z:\mathbb R^d\to\mathcal K$ be real linear, and let $E(u)\ge0$ be a homogeneous quadratic operator polynomial on a finite-dimensional mark space $\mathcal V$. Define $\omega_u=|z(u)\rangle\langle z(u)|\otimes\Pi_{E(u)}$ on bosonic Fock space times the ordered mark register. Here $|z\rangle=e^{-\|z\|^2/2}\bigoplus_{k\ge0}z^{\otimes k}/\sqrt{k!}$ is a normalized coherent vector. Use primes for a second such model, allowing different coherent and mark dimensions. Suppose the parameter set contains a neighborhood of zero.
+Let $\mathcal K,\mathcal K\mathord{\prime}$ be finite-dimensional coherent one-particle spaces. Let $z:\mathbb R^d\to\mathcal K$ be real linear, and let $E(u)\ge0$ be a homogeneous quadratic operator polynomial on a finite-dimensional mark space $\mathcal V$. Define $\omega_u=|z(u)\rangle\langle z(u)|\otimes\Pi_{E(u)}$ on bosonic Fock space times the ordered mark register. Here $|z\rangle=e^{-\|z\|^2/2}\bigoplus_{k\ge0}z^{\otimes k}/\sqrt{k!}$ is a normalized coherent vector. Use primes for a second such model, allowing different coherent and mark dimensions. Suppose the parameter set contains a neighborhood of zero.
 
 \begin{theorem}\label{thm:conversion}
 There exists a channel taking $\omega_u$ to $\omega'_u$ for every $u$ if and only if there exist a complex-linear map $L:\mathcal K\to\mathcal K'$ and completely positive maps $\Phi:\mathcal B(\mathcal V)\to\mathcal B(\mathcal V')$, $\Psi:\mathcal B(\mathcal K)\to\mathcal B(\mathcal V')$ satisfying
@@ -302,13 +308,34 @@ Necessity follows from the contraction and trace budgets. Sufficiency follows by
 
 More generally mutual conversion forces equality of $\|z(u)\|$ and $\|z'(u)\|$ for all $u$. The coherent contraction is therefore isometric on the complex span of the amplitudes: the positive defect $I-L^*L$ annihilates every amplitude. Hence $\Psi(zz^*)=0$ on the model, and both directions must preserve the intensity trace. On the joint support of the intensities each CP mark conversion is trace preserving, because a finite positive sum of model intensities has full support there. Its outputs lie in the corresponding target support: every positive input on the joint support is dominated by a multiple of that sum. Conversely such an isometry and two trace-preserving mark conversions suffice. Thus the two sectors are not reversibly interchangeable. This comparison is specific to pure-reference hybrid limits; no analogous classification of faithful thermal baselines is asserted.
 
+\paragraph{Two operational witnesses of the scalar conversion order.}
+At any fixed nonzero local magnitude $t$, consider (i) equal-prior discrimination of $+t$ from $-t$, and (ii) detection of $t$ against zero with zero false alarms. The optimal success probability in (i) and optimal power in (ii) are, respectively,
+\[
+S_a(t)=\frac{1+\sqrt{1-e^{-4at^2}}}{2},\qquad
+P_{a+b}(t)=1-e^{-(a+b)t^2}.
+\]
+For (i) the mark register is identical at the two alternatives and the coherent-state squared overlap is $e^{-4at^2}$. For (ii), a positive test effect with zero vacuum expectation annihilates the joint vacuum, so the complement of the vacuum projector attains the maximum. Both functions are strictly increasing in their indicated resource. Consequently these two decision problems witness \emph{every} failure of the scalar conversion criterion: domination in both is equivalent to exact channel convertibility for the full scalar model, not just the three tested parameters.
+
+The witness is robust to approximate simulation. Suppose a channel simulates the primed experiment with uniform half trace error at most $\epsilon$ at $0,\pm t$. Pulling back the optimal sign test gives $\epsilon\ge [S_{a'}(t)-S_a(t)]_+$, where $[v]_+=\max(v,0)$. For the second test, its pulled-back effect has null probability at most $\epsilon$. Put $p=e^{-bt^2}$ and $c=e^{-at^2}$. At false-alarm probability at most $\alpha$, the source's maximal detection power is
+\[
+R(\alpha)=\begin{cases}
+1-p+p(\sqrt{c\alpha}+\sqrt{(1-c)(1-\alpha)})^2,&\alpha\le c,\\
+1,&\alpha>c.
+\end{cases}
+\]
+Indeed all nonempty mark sectors can be accepted freely; on the empty sector this is the two-pure-state testing curve, obtained by a rank-one effect in the span of the vacuum and the coherent alternative (or a scalar effect if they coincide). The bound follows also from fidelity monotonicity for the binary test. Thus $P_{a'+b'}(t)-\epsilon\le R(\epsilon)$ is necessary. Since $R(0)=P_{a+b}(t)$ and $R$ is continuous, every strict total-resource violation entails a positive error floor. These are experimentally interpretable, quantitative witnesses, rather than an assertion that every arbitrary multivariate conversion is decided by two tests.
+
+For example at $t=1$ and fixed total strength $a+b=1$, pure coherence has sign success $(1+\sqrt{1-e^{-4}})/2\simeq0.9954$, whereas pure leakage has success $1/2$. Both have zero-false-alarm detection power $1-e^{-1}\simeq0.6321$ and identical vacuum fidelity. The leakage-to-coherence uniform conversion error is therefore at least $0.4954$. The main equivalence theorem transfers these bounded-loss tests asymptotically to the corresponding finite-dimensional local models (zero false alarms in the limit need only give $o(1)$ false alarms before the limit).
+
+\paragraph{Metric information is not complete.} In two real parameters, $z(u)=u_1+iu_2$ and $z'(u)=u_1-iu_2$ with $E=E'=0$ have identical pairwise fidelities. Yet a complex-linear $L$ with $L(1)=1$ and $L(i)=-i$ cannot exist. The conversion theorem rules out even zero one-way deficiency on a neighborhood of zero. This is a simple illustration of phase-sensitive information invisible to pairwise fidelity, not a new claim about the impossibility of conjugation.
+
 \section{Scope}
 A rotating pure family may have quadratic reference-kernel population while $E=0$; the raw kernel population is not the singular intensity. Conversely the one-sided family $\operatorname{diag}(1-x,x)$, $x\ge0$, has a diverging expected rare count at $x=u/\sqrt N$ for $u>0$ and requires a different scale ($x=u/N$ for a finite Poisson count). Our assumptions are therefore essential. The argument does not cover reference spectra approaching zero with $N$, infinite-dimensional reference states, correlated copies, arbitrary quantum channel experiments, Fisher derivative convergence, or unbounded-loss transfer. The channel construction is an existence and statistical-equivalence result, not a circuit complexity result. The degenerate-spectrum step does not supply a global polynomial rate.
 
 \section*{Research and reproducibility statement}
 All claims in this article are analytical; the proofs are contained here apart from explicitly cited established results, in particular fixed-rank strong LAN. Component-level floating-point checks covered Schur branching ratios, rare-mark preservation, singular decomposition, the spectral bridge, and coherent/mark conversion identities. They are not interval-certified and do not establish the asymptotic theorems. No experimental data are asserted. AI assistance (OpenAI ChatGPT) was used for derivation, adversarial inspection, numerical verification and drafting. No independent formal proof certificate or historical priority certification is claimed.
 
-\begin{thebibliography}{9}
+\begin{thebibliography}{10}
 \bibitem{guta} M. Gu\c{t}\u{a} and A. Jen\v{c}ov\'a, Local asymptotic normality in quantum statistics, Commun. Math. Phys. \textbf{276}, 341--379 (2007).
 \bibitem{kahn} J. Kahn and M. Gu\c{t}\u{a}, Local asymptotic normality for finite dimensional quantum systems, Commun. Math. Phys. \textbf{289}, 597--652 (2009), arXiv:0804.3876.
 \bibitem{lahiry} S. Lahiry and M. Nussbaum, Minimax estimation of low-rank quantum states and their linear functionals, Bernoulli \textbf{30}, 610--635 (2024), \href{https://doi.org/10.3150/23-BEJ1610}{doi:10.3150/23-BEJ1610}.
@@ -318,5 +345,6 @@ All claims in this article are analytical; the proofs are contained here apart f
 \bibitem{keyl} M. Keyl and R. F. Werner, Estimating the spectrum of a density operator, Phys. Rev. A \textbf{64}, 052311 (2001).
 \bibitem{odonnell} R. O'Donnell and J. Wright, Quantum spectrum testing, arXiv:1501.05028 (2015).
 \bibitem{review} A. Fujiwara, Foundations of quantum local asymptotic normality via information geometry (2026), \href{https://doi.org/10.1007/s41884-026-00207-5}{doi:10.1007/s41884-026-00207-5}.
+\bibitem{chefles} A. Chefles, R. Jozsa and A. Winter, On the existence of physical transformations between sets of quantum states, Int. J. Quantum Inf. \textbf{2}, 11--21 (2004), arXiv:quant-ph/0307227.
 \end{thebibliography}
 \end{document}

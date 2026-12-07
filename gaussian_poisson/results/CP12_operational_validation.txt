@@ -1,0 +1,11 @@
+1000 randomized ROC optimizations; maximum residual 8.881784197001252e-16
+1000 Helstrom matrix comparisons; maximum residual 1.1102230246251565e-16
+1000 scalar order comparisons; PASS
+Unit strength sign success 0.9953999296304112
+Unit strength zero-false-alarm detection power 0.6321205588285577
+Leakage-to-coherence error lower bound 0.4953999296304113
+N=   10 coherent sign=0.996593142482 leakage sign=0.5 shared detection=0.638366877877
+N=  100 coherent sign=0.995522819298 leakage sign=0.5 shared detection=0.632734817835
+N= 1000 coherent sign=0.995412249993 leakage sign=0.5 shared detection=0.632181883312
+N=10000 coherent sign=0.995401161977 leakage sign=0.5 shared detection=0.632126690265
+PASS

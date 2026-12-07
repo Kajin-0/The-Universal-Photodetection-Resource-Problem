@@ -41,3 +41,6 @@ Future entries must record precise claims, proof status, source links, actual te
 ## 2026-12-07 — Research ambition directive
 - Owner requires highly significant and ideally highly falsifiable research across programs; routine contributions are not sufficient objectives in the AI era.
 - AGENTS.md now records a prospective significance, originality, falsification, proof and stop/pivot gate; CURRENT_STATE.md records its applicability. This policy change does not alter the canonical CP10 manuscript or the CP11 assessment, and does not certify novelty or significance. Other branches remain unchanged.
+
+## 2026-12-07 — CP12 hostile-review closure and operational comparison
+- Common purification gauge, domain definitions, close prior-art positioning, converse realizability and phase-conjugation illustration integrated. New scalar two-test operational completeness and quantitative simulation-error floor, with 3,000 component checks passed. Initial floating-point saturation fixed in validator. See CP12.md; one anonymous manuscript, 13-page clean build, no submission or independent assessment claimed. Source and historical records preserved.
