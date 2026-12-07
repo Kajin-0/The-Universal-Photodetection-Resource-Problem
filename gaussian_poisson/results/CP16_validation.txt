@@ -1,0 +1,8 @@
+1000 arbitrary-observable overlap inequalities PASS; max lhs/rhs 0.30645158016344604
+Universal asymptotic lower coefficient 0.000367080270262946
+b=    10 lower excess=2.55728718589e-05, b*lower=0.000255728718589, G/h²=1.514422444, gap/h²=0.759503612
+b=   100 lower excess=3.34039854049e-06, b*lower=0.000334039854049, G/h²=1.565282717, gap/h²=0.746600141
+b=  1000 lower excess=3.6233348859e-07, b*lower=0.00036233348859, G/h²=1.577161918, gap/h²=0.739497371
+b= 10000 lower excess=3.71639956087e-08, b*lower=0.000371639956087, G/h²=1.580500401, gap/h²=0.736971309
+b=100000 lower excess=3.74618901549e-09, b*lower=0.000374618901549, G/h²=1.581514478, gap/h²=0.736145280
+1000 qubit fidelity identities PASS; max squared-fidelity residual 5.551115123125783e-16

@@ -1,6 +1,6 @@
 # Gaussian–Poisson local asymptotic equivalence
 
-Research started 2026-12-07. Current canonical checkpoint: CP15. Sole canonical source: manuscript/main.tex. External filename: Gaussian_Poisson_Local_Asymptotic_Equivalence.pdf. See CURRENT_STATE.md and AGENTS.md for strict publication isolation.
+Research started 2026-12-07. Current canonical checkpoint: CP16. Sole canonical source: manuscript/main.tex. External filename: Gaussian_Poisson_Local_Asymptotic_Equivalence.pdf. See CURRENT_STATE.md and AGENTS.md for strict publication isolation.
 
 - [AGENTS.md](AGENTS.md): mandatory recovery and preservation rules.
 - [CURRENT_STATE.md](CURRENT_STATE.md): canonical theorem, scope, proof dependencies and work order.

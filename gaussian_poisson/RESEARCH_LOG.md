@@ -57,3 +57,6 @@ Future entries must record precise claims, proof status, source links, actual te
 
 ## 2026-12-07 — CP15 sharp hybrid minimax estimation
 - Supplied significance 8.2/10, no fatal error, substantive estimation requested. New exact strong-leakage minimax floor, O(1/b) constructive excess bound, strict improvement unless floor attained, sufficient regime where both sectors beat their own single-sector reductions, finite-strength variational characterization with controlled mesh/count truncation. QFI/Bures prior art and Personick/Tanaka attribution included. 1000 explicit matrix checks and four estimator grid evaluations passed; no interval certificate/full minimax optimization claimed. Clean 19-page anonymous PDF, exact source match, no official score/submission. See CP15.
+
+## 2026-12-07 — CP16 sharp scalar minimax excess-risk order
+- Supplied review significance 8.2, no fatal defect, five targeted requests. Proved nonattainment at every finite b for T>=1/(2 sqrt(a)), and matching Omega(1/b) excess bound via count-overlap cat-vector inequalities; together with prior upper gives sharp Theta(1/b). Explicit finite-copy qubit fidelities, optical tests, conversion prominence and rate/dimension scope. 2,000 targeted checks passed. Clean 20-page anonymous build, source match and public preflight; no independent priority certification or submission. See CP16.

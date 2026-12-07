@@ -16,7 +16,7 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-We establish a two-way local asymptotic equivalence for finite-dimensional, twice continuously differentiable i.i.d. quantum state families at a known reference state of arbitrary rank. On compact local parameter sets at scale $N^{-1/2}$, the limiting experiment is a product of a regular Gaussian shift and a quantum Poisson experiment whose operator intensity is the quadratic coefficient of the singular component of the noncommutative Lebesgue decomposition. The central construction uses a collective rank measurement to extract rare quantum marks without measuring the regular support of uncontaminated blocks. A reverse channel reinserts marks at randomized sites. A spectral perturbation argument extends the Gaussian component to repeated positive reference eigenvalues without requiring gap-uniform local asymptotic normality. The result transfers bounded-loss decision problems and gives a three-point fidelity obstruction to ordinary linear Gaussian shift equivalence whenever the quadratic singular intensity is nonzero. For pure references we also characterize exact statistical conversion between these hybrid experiments, showing that coherent information may be converted into rare-event information but not recovered from it. A fixed-reference array extension also treats simultaneous tangential shifts of order $N^{-1/2}$ and one-sided rank emergence of order $N^{-1}$. Compact-local minimax squared-error risks transfer. For scalar pure-reference hybrids we derive an exact strong-leakage minimax error floor, a finite-intensity bound and a strict-improvement criterion: increasing rare-event information improves signed estimation only until the residual coherent sign uncertainty sets the limit. Reference spectra varying with sample size and general growing-neighborhood risks are not covered.
+We establish a two-way local asymptotic equivalence for finite-dimensional, twice continuously differentiable i.i.d. quantum state families at a known reference state of arbitrary rank. On compact local parameter sets at scale $N^{-1/2}$, the limiting experiment is a product of a regular Gaussian shift and a quantum Poisson experiment whose operator intensity is the quadratic coefficient of the singular component of the noncommutative Lebesgue decomposition. The central construction uses a collective rank measurement to extract rare quantum marks without measuring the regular support of uncontaminated blocks. A reverse channel reinserts marks at randomized sites. A spectral perturbation argument extends the Gaussian component to repeated positive reference eigenvalues without requiring gap-uniform local asymptotic normality. The result transfers bounded-loss decision problems and gives a three-point fidelity obstruction to ordinary linear Gaussian shift equivalence whenever the quadratic singular intensity is nonzero. For pure references we also characterize exact statistical conversion between these hybrid experiments, showing that coherent information may be converted into rare-event information but not recovered from it. A fixed-reference array extension also treats simultaneous tangential shifts of order $N^{-1/2}$ and one-sided rank emergence of order $N^{-1}$. Compact-local minimax squared-error risks transfer. For scalar pure-reference hybrids we derive an exact strong-leakage minimax error floor and a sharp finite-intensity convergence order: for sufficiently broad fixed intervals the coherent sign-error floor is never attained at finite rare-event strength, and the excess minimax risk is of order the inverse rare-event strength. Reference spectra varying with sample size and general growing-neighborhood risks are not covered.
 \end{abstract}
 
 \section{Introduction: two ways to depart from a quantum state}
@@ -35,7 +35,7 @@ Strong quantum local asymptotic normality (LAN) relates local i.i.d.\ state expe
 
 The noncommutative Lebesgue decomposition of Fujiwara and Yamagata \cite{fujiwara} already identifies the singular component and its role in contiguity for weak quantum LAN. Quantum Poisson information and its intensity-operator representation were developed by Tsang \cite{tsang}. Our question is whether the singular component can be retained alongside the regular Gaussian experiment in a \emph{two-way}, parameter-independent operational approximation. A convex decomposition by itself does not answer this question: its latent labels are not accessible measurements, and measuring the reference support on every copy can destroy coherent information.
 
-We prove the equivalence by first separating the rank change from a regular fixed-rank experiment. The rank measurement is established Schur--Weyl machinery \cite{keyl,odonnell}; the construction below uses it to extract quantum marks and preserve the local regular experiment. We then invoke published fixed-rank LAN for distinct positive eigenvalues, with a separate two-limit argument for degeneracies. Neither the Lebesgue decomposition nor the Gaussian or Poisson factors individually are claimed as new. Beyond equivalence, we characterize exact arbitrary-channel conversion for pure-reference hybrids and derive a sharp minimax obstruction: arbitrarily precise rare-event magnitude information cannot substitute for coherent sign information.
+We prove the equivalence by first separating the rank change from a regular fixed-rank experiment. The rank measurement is established Schur--Weyl machinery \cite{keyl,odonnell}; the construction below uses it to extract quantum marks and preserve the local regular experiment. We then invoke published fixed-rank LAN for distinct positive eigenvalues, with a separate two-limit argument for degeneracies. Neither the Lebesgue decomposition nor the Gaussian or Poisson factors individually are claimed as new. Beyond equivalence, we characterize exact arbitrary-channel conversion for pure-reference hybrids. In the scalar model, coherent strength $a$ and rare-event strength $b$ can be converted to $(a',b')$ precisely when $a'\le a$ and $a'+b'\le a+b$. This is an asymmetric resource order, not just an information-metric inequality. The associated minimax law exhibits a nonzero sign-error floor and, on sufficiently broad intervals, a sharp inverse-strength excess-risk order as rare-event information increases. Arbitrarily precise magnitude information cannot substitute for coherent sign information.
 
 \section{Main theorem}
 Let $\mathcal H=\mathbb C^n$ and let $\rho(x)$ be a $C^2$ density-matrix family on an open neighborhood of $0$ in $\mathbb R^d$. Put $\rho_0=\rho(0)$, $P=\operatorname{supp}\rho_0$, $Q=I-P$, $r=\operatorname{rank}\rho_0$, and $A=\rho_0|_{P\mathcal H}$. Fix an eigenbasis with $p_1\geq\cdots\geq p_r>0$ and $p_j=0$ for $j>r$. Write
@@ -160,6 +160,8 @@ Let $a=m-1$ and $p_*=\min_i p_i>0$. On $\nu_r/a\ge p_*/2$ the right side is at m
 The multinomial dimension bound gives $f^\nu\le \exp[a H(\nu/a)]$. The highest-weight bound on Schur monomials, for nonincreasing $p_i$, gives $s_\nu(p)\le\dim V_\nu\prod_i p_i^{\nu_i}$, and the Weyl dimension formula bounds $\dim V_\nu$ by the displayed polynomial. These inequalities allow repeated positive $p_i$. There are at most $(a+1)^r$ partitions; Pinsker's inequality gives $D_{\rm KL}\ge p_*^2/8$ on the bad event. Thus its probability is exponentially small up to a polynomial. The same concentration argument yields $\nu/a\to p$ in probability. On the good event $m$ times the conditional failure is bounded and tends in probability to $\sum_i1/p_i$; the bad-event contribution vanishes even after multiplication by $m$. This proves both claims.
 \end{proof}
 
+The coefficient $\sum_i p_i^{-1}$ is at least $r^2$ by Cauchy--Schwarz, with equality at $p_i=1/r$. Thus even the equal-eigenvalue case has missed-mark probability asymptotic to $r^2/m$ at fixed rank. Neither this asymptotic nor the separation below is dimension-uniform or uniform near an additional rank boundary.
+
 \section{Two-way separation of the singular experiment}
 \begin{theorem}\label{thm:split}
 For compact $U$ the experiments $\{\rho(u/\sqrt N)^{\otimes N}\}$ and $\{\sigma_{u/\sqrt N}^{\otimes N}\otimes\Pi_{E(u)}\}$ have vanishing two-way deficiency. Under $C^3$ regularity the forward error is $O_U(N^{-1/3})$ and the reverse error $O_U(N^{-1/2})$.
@@ -178,6 +180,7 @@ For $m=\lfloor N^{1/3}\rfloor$ (and $N$ sufficiently large), all terms other tha
 
 The reverse channel reads the count $k$, chooses a uniform subset of $k$ of the $N$ sites, discards the regular states at those sites, and places the ordered marks in increasing site order. If $k>N$, prepare a fixed fallback state. On $\sigma_x^{\otimes N}\otimes\Pi_{N,E}$ this returns exactly $\theta_{N,u}^{\otimes N}$. Contractivity and \eqref{eq:norm} give reverse error $\epsilon_N(u)+\lambda^2/N$. All channels are trace preserving on their entire domains, and all bounds are uniform since $\lambda$ and $\norm{u}$ are bounded on $U$.
 \end{proof}
+The displayed rates are constructive upper bounds for separation at fixed reference spectrum. The optimal separation deficiency rate is not determined. The further fixed-rank Gaussian approximation contributes its own error, so these are not overall rates for the full hybrid equivalence.
 
 \section{Regular Gaussian equivalence at positive degeneracies}
 It remains to approximate the canonical $s_x^{\otimes N}$. If the positive eigenvalues of $A$ are distinct, use the strong fixed-rank LAN theorem of Lahiry and Nussbaum \cite[Theorem 3.3]{lahiry} (Theorem 3.2 for full rank). It gives channels uniformly on growing local coordinate boxes, hence on fixed compacts. The rank-one case is included (or follows from pure-state LAN \cite{pure}). To check chirality explicitly, write $e_{ij}$ for matrix units and $\zeta_{ij}$ for their rotation coordinate before rescaling. In \cite[Section 2.2]{lahiry} the Hermitian generators are $i(e_{ij}-e_{ji})$ and $e_{ij}+e_{ji}$. Multiplication by $i$ in the unitary exponent gives the anti-Hermitian term
@@ -395,10 +398,11 @@ Consequently $\lim_{b\to\infty}R^*(a,b;T)=M_a(T)$. For $a>0$, this floor is
  (4ae)^{-1},&2T\sqrt a\ge1.
  \end{cases}
 \]
-For $a=0$, $R^*(0,b;T)=T^2$ for every $b$. For $a>0$ and $0\le b_1<b_2<\infty$, the risk strictly decreases from $b_1$ to $b_2$ whenever $R^*(a,b_1;T)>M_a(T)$; once the floor is reached, it remains constant. In particular, both sectors strictly improve on either sector alone for any $b>0$ if
-\begin{equation}\label{eq:largeT}
- T>\frac{\pi}{2\sqrt{a(e-1)}}.
-\end{equation}
+For $a=0$, $R^*(0,b;T)=T^2$ for every $b$. For $a>0$ and $0\le b_1<b_2<\infty$, the risk strictly decreases from $b_1$ to $b_2$ whenever $R^*(a,b_1;T)>M_a(T)$; once the floor is reached, it remains constant. If $a>0$ and $T\ge 1/(2\sqrt a)$, the floor is never attained at any finite $b$, so the risk strictly decreases for every finite increase of $b$. In this regime,
+\[
+ R^*(a,b;T)-(4ae)^{-1}=\Theta(b^{-1})\qquad(b\to\infty)
+\]
+at fixed $a,T$. In particular both sectors strictly improve on their respective single-sector reductions for every $b>0$ in this regime (not at fixed total strength).
 \end{theorem}
 
 \begin{proof}
@@ -445,7 +449,51 @@ Finally the coherent-only risk obeys
 \begin{equation}\label{eq:vt}
  R^*(a,0;T)\ge\frac1{4a+\pi^2/T^2}.
 \end{equation}
-For completeness use the prior $q(u)=T^{-1}\cos^2(\pi u/(2T))$ and coherent vector $v_u=|\sqrt a u\rangle$. For any bounded estimator observable $X$, integrate the derivative of $q(u)\langle v_u,(X-u)v_u\rangle$; its boundary terms vanish. With $w_u=\sqrt{q(u)}v_u$, the result is $1=2\operatorname{Re}\int\langle w'_u,(X-u)w_u\rangle du$. The coherent power series gives $\langle v_u,v'_u\rangle=0$, $\norm{v'_u}^2=a$, so $\int\norm{w'_u}^2du=a+\pi^2/(4T^2)$. Cauchy--Schwarz gives \eqref{eq:vt}. Under \eqref{eq:largeT} this bound strictly exceeds $M_a(T)=1/(4ae)$; the strictness statement applies. Also homodyne detection and clipping give $R^*(a,b;T)\le R^*(a,0;T)\le1/(4a)<T^2$ in that regime, below the count-only risk. This completes the proof.
+For completeness use the prior $q(u)=T^{-1}\cos^2(\pi u/(2T))$ and coherent vector $v_u=|\sqrt a u\rangle$. For any bounded estimator observable $X$, integrate the derivative of $q(u)\langle v_u,(X-u)v_u\rangle$; its boundary terms vanish. With $w_u=\sqrt{q(u)}v_u$, the result is $1=2\operatorname{Re}\int\langle w'_u,(X-u)w_u\rangle du$. The coherent power series gives $\langle v_u,v'_u\rangle=0$, $\norm{v'_u}^2=a$, so $\int\norm{w'_u}^2du=a+\pi^2/(4T^2)$. Cauchy--Schwarz gives \eqref{eq:vt}. Homodyne detection gives an observation of mean $u$ and variance $1/(4a)$. Multiplying it by $T^2/(T^2+1/(4a))$ and clipping yields risk at most $T^2/(1+4aT^2)<T^2$ for $a,T>0$. The unshrunk and clipped observation also gives the upper bound $1/(4a)$.
+
+It remains to establish nonattainment and the matching inverse-strength lower bound. Assume $a>0$ and $T\ge s=1/(2\sqrt a)$; put $m(r)=r^2e^{-4ar^2}$ and $M=m(s)$. Take $0<r<s$ near $s$. Denote the two cat weights by
+\[
+ w_e(r)=(1+e^{-2ar^2})/2,\qquad w_o(r)=1-w_e(r).
+\]
+For any count-conditioned self-adjoint estimator $Y_k$, put
+$d_{r,k}=\tr\sigma_r(Y_k-X_r)^2$. The pair risk is $m(r)+\sum_k p_r(k)d_{r,k}$, where $p_r$ is the Poisson law of mean $br^2$. Define
+\begin{align*}
+ A_r&=x_s\langle e_s,e_r\rangle-x_r\langle o_s,o_r\rangle,\\
+ B_r^{\circ}&=x_s\langle o_s,o_r\rangle-x_r\langle e_s,e_r\rangle,\\
+ G(r)&=w_e(r)|A_r|^2+w_o(r)|B_r^{\circ}|^2,\\
+ C(r)&=\max\{w_e(r)/w_o(s),w_o(r)/w_e(s)\}.
+\end{align*}
+Self-adjointness and the known actions of $X_s,X_r$ show that
+$|A_r|\le\norm{(Y_k-X_s)o_s}+\norm{(Y_k-X_r)e_r}$:
+subtract the two matrix elements of $Y_k$ between $o_s,e_r$. Exchanging even and odd yields the analogous bound for $B_r^{\circ}$. Let $q_k=\min(p_s(k),p_r(k))$ and $q=\sum_k q_k=1-\TV(p_s,p_r)$. Weighted Euclidean triangle inequalities over both components and all $k$ give
+\[
+ \sqrt{qG(r)}
+ \le \sqrt{C(r)\sum_k p_s(k)d_{s,k}}
+       +\sqrt{\sum_k p_r(k)d_{r,k}}.
+\]
+If the worst-case risk of this estimator is $M+\epsilon$, the two sums are at most $\epsilon$ and $M-m(r)+\epsilon$. Using $\sqrt{d+\epsilon}\le\sqrt d+\sqrt\epsilon$ gives the explicit lower bound, valid also after taking the minimax infimum,
+\begin{equation}\label{eq:excesslower}
+ R^*(a,b;T)-M\ge
+ \frac{[\sqrt{qG(r)}-\sqrt{M-m(r)}]_+^2}
+ {(1+\sqrt{C(r)})^2}.
+\end{equation}
+Here $[v]_+=\max(v,0)$. This argument does not require minimax attainment.
+
+For normalized real cat vectors the overlap with the vector at $s$ is $1+O((r-s)^2)$ by smoothness and normalization. With $h=s-r\downarrow0$, direct differentiation gives
+\[
+ x'_s=\frac1{\sqrt{1-e^{-1}}},\qquad
+ \frac{G(r)}{h^2}\longrightarrow\frac{e}{e-1},\qquad
+ \frac{M-m(r)}{h^2}\longrightarrow\frac2e .
+\]
+Also $C(r)\to C_0=(1+e^{-1/2})/(1-e^{-1/2})$. For each finite $b$, $q\to1$ as $h\to0$. Since $e/(e-1)>2/e$, \eqref{eq:excesslower} is strictly positive for some $r<s$, including when $T=s$. This proves nonattainment, hence strict decrease and the stated two-sector improvement by the preceding arguments.
+
+For the sharp order, the Poisson root fidelity is $\exp(-bh^2/2)$, so $q\ge1-\sqrt{1-e^{-bh^2}}\ge1-\sqrt b\,h$. Choose $h=1/(4\sqrt b)$ for sufficiently large $b$. Equation~\eqref{eq:excesslower} gives
+\[
+ \liminf_{b\to\infty} b(R^*-M)\ge
+ \frac{(\sqrt{3e/[4(e-1)]}-\sqrt{2/e})^2}
+ {16(1+\sqrt{C_0})^2}>0.
+\]
+Together with \eqref{eq:minimaxupper} this proves the sharp exponent, not an optimal leading constant. The explicit lower coefficient is about $3.67\times10^{-4}$. No conclusion about the existence of a finite-strength plateau is asserted for $0<T<1/(2\sqrt a)$.
 \end{proof}
 
 \subsection{Exact variational risk at finite strengths}
@@ -475,13 +523,25 @@ The realizability construction gives a qubit model with these exact local streng
 
 For example, at $a=1,T=2,b=1000$, the rigorous bounds are $0.0919698\ldots\le R^*\le0.1169699\ldots$, whereas coherent-only risk at $a=1$ is at least $0.1546216\ldots$ by \eqref{eq:vt}, and count-only risk is $4$. The two sectors together are strictly useful at these strengths. In contrast, a purely coherent experiment of strength $1001$ has the same radial fidelity coefficient $4004$ and minimax risk at most $1/4004$, more than a factor $368$ below the hybrid lower bound. This comparison does not claim a hybrid advantage at fixed total strength: the exact conversion criterion already implies the opposite. Increasing $b$ without increasing $a$ cannot remove the sign floor. For each fixed compact interval the limit $N\to\infty$ is taken first; the strong-leakage limit in the theorem is a subsequent limit. No uniform assertion for growing $b$ with $N$ is made.
 
+\subsection{Finite-copy tests}
+For the same qubit model let $\theta=\sqrt a\,u/\sqrt N$ and $w=bu^2/N$. Write $f_N$ for the root fidelity of the $N$-copy states at the indicated parameters. Provided $w\le1$, the following identities are exact:
+\begin{align*}
+ f_N(0,u)&=[(1-w)\cos^2\theta]^{N/2},\\
+ f_N(u,-u)&=[1-(1-w)^2\sin^2(2\theta)]^{N/2}.
+\end{align*}
+The first uses the pure reference; the second follows from the qubit identity $f(\rho,\sigma)^2=\tr(\rho\sigma)+2\sqrt{\det\rho\det\sigma}$, with equal diagonal entries and opposite off-diagonal entries for the antipodal pair. Tensor multiplicativity gives the powers $N/2$. The limits are $e^{-(a+b)u^2/2}$ and $e^{-2au^2}$, respectively. These formulas give finite-copy tests of the fidelity obstruction without performing asymptotic channels.
+
+A possible optical test uses a polarization qubit: prepare the real rotation $|v_\theta\rangle$, and replace it with $|1\rangle$ with probability $w$. Randomize preparations and estimate the single-qubit density matrices by calibrated polarization tomography. Test the two fidelity identities with propagated tomography uncertainties; independently, the complement of the all-reference projection has exact zero-null-alarm detection power $1-f_N(0,u)^2$ under ideal preparation. Antipodal sign discrimination has limiting optimal success $(1+\sqrt{1-e^{-4au^2}})/2$, independent of $b$, but this is not an asserted finite-copy Helstrom formula for mixed states. To test a local extraction mechanism at rank one, prepare $m-1$ identical pure states $|\psi\rangle$ and one state $|\phi\rangle$. The complement of the symmetric projector flags the block with probability $(1-1/m)(1-|\langle\psi|\phi\rangle|^2)$: split $\phi$ into its component along $\psi$ and its orthogonal component, whose symmetrization has squared norm $1/m$. For $m=2$ this is an antisymmetric projection with probability $1/2$ for an orthogonal mark. These are distinct tests of components of the theorem, not a demonstration of the entire two-way equivalence. At $b=1000,T=2$ one needs $N\ge4000$ just for positivity across the interval; no claim of accurate limiting performance at this minimum or efficient general collective circuitry is made.
+
 \section{Scope}
 A rotating pure family may have quadratic reference-kernel population while $E=0$; the raw kernel population is not the singular intensity. Conversely, the one-sided diagonal family with entries $1-x,x$ ($x\ge0$) has a diverging expected rare count at $x=u/\sqrt N$ for $u>0$ and requires a different scale ($x=u/N$ for a finite Poisson count). Section 7 treats this latter scale and mixed local scales at the same fixed reference. The argument does not cover general moving reference spectra, infinite-dimensional reference states, correlated copies, arbitrary quantum channel experiments, unknown-reference localization, Fisher derivative convergence, or arbitrary unbounded-loss transfer. Compact-local squared-error minimax transfer does not justify interchanging the limits in sample size and neighborhood radius. The channel construction is an existence and statistical-equivalence result, not a circuit complexity result. The degenerate-spectrum step does not supply a global polynomial rate.
 
 \section*{Research and reproducibility statement}
-All claims in this article are analytical; the proofs are contained here apart from explicitly cited established results, in particular fixed-rank strong LAN. Component-level floating-point checks covered Schur branching ratios, rare-mark preservation, singular decomposition, the spectral bridge, coherent/mark conversion identities, and the scalar minimax risk-difference identity and bound. They are not interval-certified and do not establish the asymptotic theorems. No experimental data are asserted. AI assistance (OpenAI ChatGPT) was used for derivation, adversarial inspection, numerical verification and drafting. No independent formal proof certificate or historical priority certification is claimed.
+All claims in this article are analytical; the proofs are contained here apart from explicitly cited established results, in particular fixed-rank strong LAN. Component-level floating-point checks covered Schur branching ratios, rare-mark preservation, singular decomposition, the spectral bridge, coherent/mark conversion identities, the scalar minimax risk-difference identity and bound, the two-radius overlap inequality, and finite-copy qubit fidelities. They are not interval-certified and do not establish the asymptotic theorems. No experimental data are asserted. AI assistance (OpenAI ChatGPT) was used for derivation, adversarial inspection, numerical verification and drafting. No independent formal proof certificate or historical priority certification is claimed.
 
 \begin{thebibliography}{15}
+\small
+\setlength{\itemsep}{2pt}
 \bibitem{guta} M. Gu\c{t}\u{a} and A. Jen\v{c}ov\'a, Local asymptotic normality in quantum statistics, Commun. Math. Phys. \textbf{276}, 341--379 (2007).
 \bibitem{kahn} J. Kahn and M. Gu\c{t}\u{a}, Local asymptotic normality for finite dimensional quantum systems, Commun. Math. Phys. \textbf{289}, 597--652 (2009), arXiv:0804.3876.
 \bibitem{lahiry} S. Lahiry and M. Nussbaum, Minimax estimation of low-rank quantum states and their linear functionals, Bernoulli \textbf{30}, 610--635 (2024), \href{https://doi.org/10.3150/23-BEJ1610}{doi:10.3150/23-BEJ1610}.
