@@ -1,0 +1,12 @@
+200 complex mixed-scale families x 4 sample sizes: PASS
+At N=6400, max ||N W-F||_F: 9.715517625741299e-06
+At N=6400, max sqrt(N)||W_amp-W_aux_amp||_F: 0.0006879530007286934
+At N=6400, max support and offblock tangent residuals: 0.006329993600848738 0.00023260451967877665
+1000 direct block compression checks: PASS
+Maximum observed trace-norm error / analytical bound: 0.9999990269233427
+Maximum observed trace-norm error / |t|^3 (h,l <=4): 22.202971984608364
+N=   10 raw mean 1.188874885, singular mean 0.600000000; predicted raw 1.240000000
+N=  100 raw mean 1.234804016, singular mean 0.600000000; predicted raw 1.240000000
+N= 1000 raw mean 1.239479560, singular mean 0.600000000; predicted raw 1.240000000
+N=10000 raw mean 1.239947948, singular mean 0.600000000; predicted raw 1.240000000
+PASS
