@@ -73,7 +73,7 @@ satisfy $\Delta(\mathcal E_N,\mathcal L)\to0$. In a fixed eigenbasis of $\rho_0$
 \item for $i<j\le r$ with $p_i>p_j$, a displaced thermal oscillator with amplitude $D_{ji}(u)/\sqrt{p_i-p_j}$ and mean thermal occupation $p_j/(p_i-p_j)$;
 \item for $i\le r<j$, a coherent oscillator of amplitude $D_{ji}(u)/\sqrt{p_i}$.
 \end{enumerate}
-Empty factors are omitted. In particular the Poisson register is trivial if $r=n$ or $E\equiv0$. Channels may depend on the fixed reference and local experiment but not on the true parameter.
+Empty factors are omitted. In particular, the Poisson register is trivial for full rank ($r=n$), or whenever $E\equiv0$. Channels may depend on the fixed reference and local experiment but not on the true parameter.
 \end{theorem}
 
 The Gaussian displacement convention is $W(z)=\exp(za^\dagger-\bar z a)$. The theorem is for a fixed reference spectrum, not a uniform result as $p_r\downarrow0$. We give a quantitative bound for the rank separation; no overall polynomial rate at a degenerate positive spectrum is asserted.
@@ -228,7 +228,7 @@ Send $\varepsilon\downarrow0$. Equivalently choose a sequence $\varepsilon_j\dow
 The preceding proof also identifies a limit for arrays without a two-sided smooth parametrization.
 
 \begin{theorem}[Fixed-reference array limit]\label{thm:array}
-Let $\rho_{N,w}$ be density matrices indexed by $w$ in a compact set, with $N$ independent identical copies in row $N$. Use the same fixed reference and blocks as above. Suppose, uniformly in $w$,
+Let $\rho_{N,w}$ be density matrices indexed by $w$ in an arbitrary set $\mathcal W$, with $N$ independent identical copies in row $N$. Use the same fixed reference and blocks as above. Suppose, uniformly in $w$,
 \begin{align*}
  A_{N,w}&=A+N^{-1/2}H(w)+o(N^{-1/2}),\\
  B_{N,w}&=N^{-1/2}B(w)+o(N^{-1/2}),\\
@@ -237,10 +237,15 @@ Let $\rho_{N,w}$ be density matrices indexed by $w$ in a compact set, with $N$ i
 Here $H,B,F$ are bounded, $H$ is Hermitian, and $F\ge0$; trace normalization forces $\tr H=0$. Then the two-way limit is $G_{D(w)}\otimes\Pi_{F(w)}$, where $D(w)$ has blocks $H,B^*,B,0$ and the Gaussian parameters are those of Theorem~\ref{thm:main} evaluated at this tangent.
 \end{theorem}
 \begin{proof}
-Introduce the auxiliary smooth model with independent real coordinates for traceless Hermitian $h$, complex off-block $b$, and a complex kernel matrix $M$. Use the realizability construction of Section 3 with intensity $MM^*$ (quadratic in its real coordinates) and regular tangent $(h,b)$. Evaluate this model at $(H(w),B(w),\sqrt{F(w)})/\sqrt N$. The local coordinate vectors are uniformly bounded and hence lie in a fixed compact box. Its singular block is exactly $F(w)/N$, and the normalized rank-$r$ amplitude of the given array differs from the auxiliary regular amplitude by $o(N^{-1/2})$ uniformly, by smoothness of the common Schur-factor gauge and normalization. Replace the array's singular block by $F(w)/N$ at cost $o(1)$ on $N$ copies by \eqref{eq:norm}. In the resulting Bernoulli mixture, compare regular factors conditional on labels by the purification estimate, at cost $\sqrt N\,o(N^{-1/2})=o(1)$; marks and weights agree. This proves uniform trace-distance closeness to the auxiliary product model, to which Theorem~\ref{thm:main} applies. No regularity or injectivity in the indexing $w$ is needed. The channels are those of the auxiliary experiment, restricted to the given set; they do not use the unknown coordinate vector.
+Introduce the auxiliary smooth model with independent real coordinates for traceless Hermitian $h$, complex off-block $b$, and a complex kernel matrix $M$. Use the realizability construction of Section 3 with intensity $MM^*$ (quadratic in its real coordinates) and regular tangent $(h,b)$. Evaluate the auxiliary model at the coordinates
+\[
+(h,b,M)=\frac{1}{\sqrt N}\bigl(H(w),B(w),F(w)^{1/2}\bigr),
+\qquad MM^*=F(w)/N,
+\]
+where $F(w)^{1/2}$ is the positive square root. Since $\norm{F(w)^{1/2}}_2^2=\tr F(w)$, the unscaled local coordinate vectors are uniformly bounded and lie in a fixed compact box. The normalized rank-$r$ amplitude of the given array differs from the auxiliary regular amplitude by $o(N^{-1/2})$ uniformly, by smoothness of the common Schur-factor gauge and normalization. Replace the array's singular block by $F(w)/N$ at cost $o(1)$ on $N$ copies by \eqref{eq:norm}. In the resulting Bernoulli mixture, compare regular factors conditional on labels by the purification estimate, at cost $\sqrt N\,o(N^{-1/2})=o(1)$; marks and weights agree. This proves uniform trace-distance closeness to the auxiliary product model, to which Theorem~\ref{thm:main} applies. No regularity or injectivity in the indexing $w$ is needed. The channels are those of the auxiliary experiment, restricted to the given set; they do not use the unknown coordinate vector.
 \end{proof}
 
-In particular let $\rho(x,y)$ admit a $C^2$ extension near $(0,0)$ and be a density matrix for $x$ in a two-sided neighborhood and $y$ in a cone intersected with a neighborhood of zero. At $x=u/\sqrt N$, $y=v/N$, Taylor expansion gives the above array with $D(w)=D_x\rho(0,0)[u]$ and
+In particular let $\rho(x,y)$ admit a $C^2$ extension near $(0,0)$ and be a density matrix for $x$ in a two-sided neighborhood and $y$ in a cone intersected with a neighborhood of zero. For $(u,v)$ in any fixed compact subset of the allowed local directions, take $x=u/\sqrt N$, $y=v/N$. The $C^2$ Taylor remainder is $o(N^{-1})$ uniformly on this set, including in the Schur complement since $A$ is invertible. The expansion gives the above array with $D(w)=D_x\rho(0,0)[u]$ and
 \[
  F(u,v)=E_x(u)+Q D_y\rho(0,0)[v]Q,
 \]
@@ -270,10 +275,14 @@ as in \cite{tsang}. Thus the limiting pairwise root fidelity is
 \]
 The formula also follows as a limit of original pair fidelities by the two channels, monotonicity, and continuity.
 
-For precision, the Gaussian comparison class consists of finite-dimensional classical normal laws of fixed positive semidefinite covariance $C$ times finite-mode bosonic Gaussian states of fixed physical covariance $V$ (allowing pure, squeezed and coupled modes), with means affine in $u$. Write their mean maps as $m(u),d(u)$ in real coordinates, with $[Q_j,P_k]=i\delta_{jk}$. The classical root fidelity is $\exp[-\Delta m^T C^+\Delta m/8]$ if $\Delta m\in\operatorname{ran}C$, and zero otherwise because the affine supports are disjoint. The quantum root fidelity at common $V$ is $\exp[-\Delta d^T V^{-1}\Delta d/8]$ by the equal-covariance case of the Gaussian fidelity formula \cite{banchi}; equivalently Williamson diagonalization reduces it to displaced thermal and vacuum modes. Multiplicativity gives $f_g(u,-u)=f_g(0,u)^4$, including singular classical covariance (for a three-point test the classical laws are dominated by their sum). This definition covers the independent factors of Theorem~\ref{thm:main}; it does not quantify over nonlinear encodings or varying covariances.
+For precision, consider finite-dimensional classical--quantum Gaussian shifts: a classical normal observation $X$ of mean $m(u)$ and fixed positive semidefinite covariance $C$, with a conditional finite-mode Gaussian state of mean $d(u)+K(X-m(u))$ and fixed physical covariance $V$, where $K$ is a fixed real matrix and $m,d$ are affine. This includes correlated classical--quantum shifts as well as products ($K=0$), and pure, squeezed or coupled quantum modes. Write $R=(Q_1,P_1,\ldots,Q_q,P_q)$, $[Q_j,P_k]=i\delta_{jk}$, and use the conditional covariance convention
+\[
+ V_{ab}=\tfrac12\langle\{R_a-\langle R_a\rangle,R_b-\langle R_b\rangle\}\rangle,
+\]
+so vacuum covariance is $I/2$. A controlled displacement of the quantum mean by $-KX$, leaving $X$ unchanged, is parameter independent and is reversed by the opposite displacement. It reduces the experiment to a product of the classical normal law and the Gaussian state with mean $d(u)-Km(u)$ and covariance $V$. Thus we may compute fidelities in the product experiment. The classical root fidelity is $\exp[-\Delta m^T C^+\Delta m/8]$ if $\Delta m\in\operatorname{ran}C$, and zero otherwise because the affine supports are disjoint. The quantum root fidelity at common $V$ is $\exp[-\Delta \tilde d^T V^{-1}\Delta \tilde d/8]$ for $\tilde d=d-Km$, by the equal-covariance case of the Gaussian fidelity formula \cite{banchi}; equivalently Williamson diagonalization reduces it to displaced thermal and vacuum modes. Multiplicativity gives $f_g(u,-u)=f_g(0,u)^4$, including singular classical covariance (for a three-point test the classical laws are dominated by their sum). This definition covers the independent factors of Theorem~\ref{thm:main}; it does not quantify over nonlinear encodings or varying covariances.
 
 \begin{corollary}\label{cor:gauss}
-On a symmetric compact neighborhood of zero, the limiting experiment is equivalent in both directions with zero deficiency to an ordinary fixed-covariance Gaussian shift with linear displacement if and only if $E$ vanishes identically.
+On a symmetric compact neighborhood of zero, the limiting experiment is equivalent in both directions with zero deficiency to a fixed-covariance Gaussian shift in the class just defined if and only if $E$ vanishes identically.
 \end{corollary}
 \begin{proof}
 Sufficiency is Theorem~\ref{thm:main}. For necessity write $J_u=J(D(u))$. Since $E(-u)=E(u)$,
@@ -281,7 +290,7 @@ Sufficiency is Theorem~\ref{thm:main}. For necessity write $J_u=J(D(u))$. Since 
 f_\infty(0,u)=e^{-J_u/8-\lambda(u)/2},\qquad
 f_\infty(u,-u)=e^{-J_u/2}.
 \]
-Every ordinary linear fixed-covariance Gaussian shift satisfies $f_g(u,-u)=f_g(0,u)^4$. Mutual statistical simulation, even with errors tending to zero, preserves all pair fidelities by monotonicity and continuity. Therefore any $\lambda(u)>0$ contradicts equivalence. A quadratic homogeneous operator polynomial vanishing on a neighborhood is identically zero.
+Every fixed-covariance affine Gaussian shift in this class satisfies $f_g(u,-u)=f_g(0,u)^4$. Mutual statistical simulation, even with errors tending to zero, preserves all pair fidelities by monotonicity and continuity. Therefore any $\lambda(u)>0$ contradicts equivalence. A quadratic homogeneous operator polynomial vanishing on a neighborhood is identically zero.
 \end{proof}
 More quantitatively put $g=e^{-J_u/2}(1-e^{-2\lambda(u)})$. If two directional errors to such a Gaussian model are at most $\eta$, each corresponding pair fidelity differs by at most $2\sqrt{2\eta}$: use channel monotonicity and $|f(a,b)-f(a',b')|\le b(a,a')+b(b,b')$, which follows by aligned purifications. As $|s^4-t^4|\le4|s-t|$ on $[0,1]$, $g\le10\sqrt{2\eta}$. Thus the two-way deficiency is at least $g^2/200$. This is a conservative bound, not an optimum. The three-point data recover the scalar leakage and the first-order metric separately; they do not determine the full operator intensity or classify all quantum channels.
 
@@ -363,12 +372,11 @@ For example at $t=1$ and fixed total strength $a+b=1$, pure coherence has sign s
 \paragraph{Metric information is not complete.} In two real parameters, $z(u)=u_1+iu_2$ and $z'(u)=u_1-iu_2$ with $E=E'=0$ have identical pairwise fidelities. Yet a complex-linear $L$ with $L(1)=1$ and $L(i)=-i$ cannot exist. The conversion theorem rules out even zero one-way deficiency on a neighborhood of zero. This is a simple illustration of phase-sensitive information invisible to pairwise fidelity, not a new claim about the impossibility of conjugation.
 
 \section{Scope}
-A rotating pure family may have quadratic reference-kernel population while $E=0$; the raw kernel population is not the singular intensity. Conversely the one-sided family $\operatorname{diag}(1-x,x)$, $x\ge0$, has a diverging expected rare count at $x=u/\sqrt N$ for $u>0$ and requires a different scale ($x=u/N$ for a finite Poisson count). Section 7 treats this latter scale and mixed local scales at the same fixed reference. The argument does not cover general moving reference spectra, infinite-dimensional reference states, correlated copies, arbitrary quantum channel experiments, unknown-reference localization, Fisher derivative convergence, or arbitrary unbounded-loss transfer. Compact-local squared-error minimax transfer does not justify interchanging the limits in sample size and neighborhood radius. The channel construction is an existence and statistical-equivalence result, not a circuit complexity result. The degenerate-spectrum step does not supply a global polynomial rate.
+A rotating pure family may have quadratic reference-kernel population while $E=0$; the raw kernel population is not the singular intensity. Conversely, the one-sided diagonal family with entries $1-x,x$ ($x\ge0$) has a diverging expected rare count at $x=u/\sqrt N$ for $u>0$ and requires a different scale ($x=u/N$ for a finite Poisson count). Section 7 treats this latter scale and mixed local scales at the same fixed reference. The argument does not cover general moving reference spectra, infinite-dimensional reference states, correlated copies, arbitrary quantum channel experiments, unknown-reference localization, Fisher derivative convergence, or arbitrary unbounded-loss transfer. Compact-local squared-error minimax transfer does not justify interchanging the limits in sample size and neighborhood radius. The channel construction is an existence and statistical-equivalence result, not a circuit complexity result. The degenerate-spectrum step does not supply a global polynomial rate.
 
 \section*{Research and reproducibility statement}
 All claims in this article are analytical; the proofs are contained here apart from explicitly cited established results, in particular fixed-rank strong LAN. Component-level floating-point checks covered Schur branching ratios, rare-mark preservation, singular decomposition, the spectral bridge, and coherent/mark conversion identities. They are not interval-certified and do not establish the asymptotic theorems. No experimental data are asserted. AI assistance (OpenAI ChatGPT) was used for derivation, adversarial inspection, numerical verification and drafting. No independent formal proof certificate or historical priority certification is claimed.
 
-\clearpage
 \begin{thebibliography}{11}
 \bibitem{guta} M. Gu\c{t}\u{a} and A. Jen\v{c}ov\'a, Local asymptotic normality in quantum statistics, Commun. Math. Phys. \textbf{276}, 341--379 (2007).
 \bibitem{kahn} J. Kahn and M. Gu\c{t}\u{a}, Local asymptotic normality for finite dimensional quantum systems, Commun. Math. Phys. \textbf{289}, 597--652 (2009), arXiv:0804.3876.
